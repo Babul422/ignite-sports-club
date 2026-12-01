@@ -1,1003 +1,1961 @@
-.sports-app-root {
-  width: 100%;
+.ig-app {
   min-height: 100vh;
-  position: relative;
-  background-color: var(--bg-midnight);
+  background-color: var(--bg-primary);
   color: var(--text-primary);
-  overflow-x: hidden;
 }
 
-.intro-container {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-}
-
-/* Arena Homepage Wrapper */
-.arena-homepage-wrapper {
+.ig-container {
   width: 100%;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  background: 
-    radial-gradient(ellipse at 50% 0%, rgba(40, 123, 255, 0.12) 0%, transparent 65%),
-    var(--bg-midnight);
-}
-
-/* Cinematic Entrance Transition from Enter Arena */
-.arena-fade-enter {
-  animation: arenaEnterReveal 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-@keyframes arenaEnterReveal {
-  0% {
-    opacity: 0;
-    transform: scale(1.04);
-    filter: brightness(1.6) blur(6px);
-  }
-  100% {
-    opacity: 1;
-    transform: scale(1);
-    filter: brightness(1) blur(0px);
-  }
-}
-
-/* Header */
-.arena-header {
-  width: 100%;
-  max-width: 1400px;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 16px 32px;
+  padding: 0 clamp(20px, 4vw, 56px);
+}
+
+.ig-eyebrow {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-orange);
+}
+
+.ig-section {
+  padding: clamp(72px, 9vw, 128px) 0;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ig-section__header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(32px, 4vw, 52px);
+  flex-wrap: wrap;
+}
+
+.ig-section__title {
+  margin-top: 10px;
+  font-size: clamp(2rem, 4.2vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.ig-section__note {
+  max-width: 360px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+/* Buttons */
+.ig-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 15px 26px;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.ig-btn--primary {
+  background-color: var(--accent-orange);
+  color: #0a0a0a;
+}
+
+.ig-btn--primary:hover {
+  background-color: var(--accent-orange-hover);
+  transform: translateY(-2px);
+}
+
+.ig-btn--ghost {
+  border: 1px solid var(--border-strong);
+  color: var(--text-primary);
+}
+
+.ig-btn--ghost:hover {
+  border-color: var(--text-primary);
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.ig-btn--full {
+  width: 100%;
+}
+
+.ig-status-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background-color: var(--accent-lime);
+  color: #0a0a0a;
+}
+
+/* Navbar */
+.ig-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  padding: 20px 0;
+  transition: background-color 0.3s ease, padding 0.3s ease, border-color 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.ig-nav--scrolled {
+  background-color: rgba(10, 10, 10, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 14px 0;
+  border-bottom-color: var(--border-subtle);
+}
+
+.ig-nav__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 56px);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid rgba(40, 123, 255, 0.16);
-  position: sticky;
-  top: 0;
-  background: rgba(8, 11, 24, 0.92);
-  backdrop-filter: blur(14px);
-  z-index: 40;
+  gap: 24px;
 }
 
-.arena-brand {
+.ig-nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ig-nav__mark {
+  width: 12px;
+  height: 12px;
+  background-color: var(--accent-orange);
+  display: inline-block;
+}
+
+.ig-nav__wordmark {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ig-nav__links {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.ig-nav__link {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.ig-nav__link:hover,
+.ig-nav__link.is-active {
+  color: var(--text-primary);
+}
+
+.ig-nav__actions {
   display: flex;
   align-items: center;
   gap: 14px;
-  cursor: pointer;
-  user-select: none;
 }
 
-.brand-crest-icon {
-  width: 44px;
-  height: 44px;
-  display: flex;
+.ig-nav__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.ig-nav__cta:hover,
+.ig-nav__cta.is-active {
+  background-color: var(--text-primary);
+  color: #0a0a0a;
+  border-color: var(--text-primary);
+}
+
+.ig-nav__badge {
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(16, 27, 61, 0.8);
-  border: 1px solid rgba(40, 123, 255, 0.4);
-  border-radius: 6px;
-  box-shadow: 0 0 16px rgba(40, 123, 255, 0.3);
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  background-color: var(--accent-orange);
+  color: #0a0a0a;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.ig-nav__mobile-toggle {
+  display: none;
+  padding: 6px;
+  color: var(--text-primary);
+}
+
+.ig-mobile-menu {
+  position: fixed;
+  inset: 68px 0 0 0;
+  background-color: var(--bg-primary);
+  padding: 32px 24px;
+  z-index: 49;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ig-mobile-menu__links {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ig-mobile-menu__links button {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  text-align: left;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ig-mobile-menu__links button span {
+  font-size: 0.85rem;
+  color: var(--accent-orange);
+}
+
+.ig-mobile-menu__cta {
+  margin-top: 12px;
+  justify-content: space-between;
+  color: var(--accent-orange);
+}
+
+/* Hero */
+.ig-hero {
+  position: relative;
+  min-height: 92vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 128px 0 clamp(48px, 7vw, 88px);
   overflow: hidden;
 }
 
-.brand-crest-logo-img {
+.ig-hero__media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.ig-hero__img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  filter: contrast(1.08) brightness(0.62);
 }
 
-.brand-title-wrap {
-  display: flex;
-  flex-direction: column;
-}
-
-.brand-title {
-  font-family: var(--font-athletic);
-  font-weight: 900;
-  font-size: 1.35rem;
-  letter-spacing: 0.14em;
-  color: #ffffff;
-  line-height: 1.1;
-}
-
-.brand-subtitle {
-  font-family: var(--font-athletic);
-  font-weight: 700;
-  font-size: 0.68rem;
-  letter-spacing: 0.18em;
-  color: var(--color-ice-blue);
-  line-height: 1.1;
-}
-
-.arena-nav {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}
-
-.nav-link {
-  background: none;
-  border: none;
-  padding: 8px 4px;
-  font-family: var(--font-athletic);
-  font-weight: 700;
-  font-size: 0.88rem;
-  letter-spacing: 0.16em;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  position: relative;
-}
-
-.nav-link::after {
-  content: '';
+.ig-hero__scrim {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 0%;
-  height: 2px;
-  background: var(--color-primary-blue);
-  box-shadow: 0 0 8px var(--color-primary-blue);
-  transition: width 0.25s ease;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    #0a0a0a 6%,
+    rgba(10, 10, 10, 0.55) 48%,
+    rgba(10, 10, 10, 0.35) 100%
+  );
 }
 
-.nav-link:hover,
-.nav-link.active {
-  color: var(--color-ice-blue);
-  text-shadow: 0 0 12px rgba(40, 123, 255, 0.5);
+.ig-hero__content {
+  position: relative;
+  z-index: 1;
 }
 
-.nav-link.active::after {
-  width: 100%;
-}
-
-.arena-actions {
+.ig-hero__meta {
   display: flex;
   align-items: center;
-  gap: 14px;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
 }
 
-.replay-intro-nav-btn {
-  padding: 10px 18px;
-  font-size: 0.8rem;
-}
-
-.mobile-menu-toggle-btn {
-  display: none;
-  background: rgba(40, 123, 255, 0.12);
-  border: 1px solid rgba(40, 123, 255, 0.35);
-  color: var(--color-ice-blue);
-  padding: 8px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-/* Mobile Nav Drawer */
-.mobile-nav-drawer {
-  position: fixed;
-  top: 76px;
-  left: 0;
-  right: 0;
-  background: rgba(12, 18, 42, 0.98);
-  border-bottom: 1px solid rgba(40, 123, 255, 0.35);
-  backdrop-filter: blur(16px);
-  padding: 24px 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  z-index: 35;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
-  animation: slideDownMenu 0.25s ease-out;
-}
-
-@keyframes slideDownMenu {
-  from { opacity: 0; transform: translateY(-10px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-.mobile-nav-links {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.mobile-nav-link {
-  background: none;
-  border: none;
-  text-align: left;
-  font-family: var(--font-athletic);
-  font-size: 1.1rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--text-secondary);
-  padding: 10px 14px;
-  border-radius: 4px;
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.mobile-nav-link.active,
-.mobile-nav-link:hover {
-  background: rgba(40, 123, 255, 0.15);
-  color: var(--color-ice-blue);
-}
-
-.mobile-nav-actions {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin-top: 10px;
-}
-
-/* Hero Section */
-.arena-hero-section {
-  width: 100%;
-  max-width: 1200px;
-  margin: 64px auto 32px;
-  padding: 0 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
-
-.hero-status-pill {
+.ig-hero__status {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  background: rgba(40, 123, 255, 0.12);
-  border: 1px solid rgba(40, 123, 255, 0.4);
-  color: var(--color-ice-blue);
-  font-family: var(--font-athletic);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  padding: 8px 20px;
-  border-radius: 20px;
-  margin-bottom: 24px;
-  box-shadow: 0 0 20px rgba(40, 123, 255, 0.2);
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  color: var(--text-secondary);
 }
 
-.live-pulsar {
+.ig-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--color-ice-blue);
-  box-shadow: 0 0 10px var(--color-primary-blue);
-  animation: pulseDot 1.4s infinite alternate;
+  background-color: var(--accent-lime);
 }
 
-.arena-hero-headline {
-  font-family: var(--font-athletic);
-  font-size: clamp(2.5rem, 6.5vw, 5rem);
-  font-weight: 900;
-  font-style: italic;
-  letter-spacing: 0.04em;
-  line-height: 1.05;
-  color: #ffffff;
-  margin-bottom: 20px;
+.ig-hero__title {
+  font-size: clamp(3.4rem, 9.5vw, 8.2rem);
+  font-weight: 700;
+  line-height: 0.92;
   text-transform: uppercase;
+  margin-bottom: clamp(28px, 4vw, 48px);
 }
 
-.electric-gradient-text {
-  background: linear-gradient(135deg, var(--color-ice-blue) 0%, var(--color-primary-blue) 45%, var(--color-cosmic-purple) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 0 25px rgba(40, 123, 255, 0.45));
+.ig-hero__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
 }
 
-.arena-hero-subhead {
-  max-width: 680px;
-  font-size: 1.15rem;
-  line-height: 1.6;
+.ig-hero__lead {
+  max-width: 520px;
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
   color: var(--text-secondary);
-  margin-bottom: 38px;
 }
 
-.hero-cta-group {
+.ig-hero__actions {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   flex-wrap: wrap;
-  justify-content: center;
-  margin-bottom: 40px;
 }
 
-/* Section Header Shared */
-.section-header {
-  text-align: center;
-  margin-bottom: 36px;
+/* Upcoming Single Feature Event */
+.ig-feature-event {
+  position: relative;
+  min-height: clamp(420px, 56vh, 580px);
+  display: flex;
+  align-items: stretch;
+  cursor: pointer;
+  overflow: hidden;
+  background-color: var(--bg-secondary);
 }
 
-.section-kicker {
-  font-family: var(--font-athletic);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.24em;
-  color: var(--color-ice-blue);
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 8px;
+.ig-feature-event__media {
+  position: absolute;
+  inset: 0;
 }
 
-.section-title {
-  font-family: var(--font-athletic);
-  font-size: clamp(1.8rem, 4vw, 2.8rem);
-  font-weight: 900;
-  letter-spacing: 0.06em;
-  color: #ffffff;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-.section-subtitle {
-  color: var(--text-secondary);
-  max-width: 580px;
-  margin: 0 auto;
-  font-size: 0.98rem;
-  line-height: 1.5;
-}
-
-/* Disciplines Section */
-.arena-disciplines-section {
+.ig-feature-event__img {
   width: 100%;
-  max-width: 1280px;
-  margin: 40px auto 70px;
-  padding: 0 24px;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.disciplines-banner-grid {
+.ig-feature-event:hover .ig-feature-event__img {
+  transform: scale(1.04);
+}
+
+.ig-feature-event__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(10, 10, 10, 0.92) 0%,
+    rgba(10, 10, 10, 0.65) 55%,
+    rgba(10, 10, 10, 0.25) 100%
+  );
+}
+
+.ig-feature-event__content {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 18px;
-  margin-bottom: 28px;
-}
-
-.discipline-item {
-  background: var(--bg-card);
-  border: 1px solid var(--bg-card-border);
-  padding: 24px;
-  border-radius: 4px;
+  padding: clamp(28px, 5vw, 56px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: stretch;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
-  color: inherit;
-  position: relative;
-  min-height: 220px;
+  gap: 40px;
 }
 
-.discipline-item::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: transparent;
-  transition: background 0.25s;
-}
-
-.discipline-item:hover {
-  border-color: var(--color-primary-blue);
-  background: rgba(40, 123, 255, 0.12);
-  box-shadow: 0 8px 28px rgba(40, 123, 255, 0.25);
-  transform: translateY(-3px);
-}
-
-.discipline-item.is-selected {
-  border-color: var(--color-primary-blue);
-  background: rgba(40, 123, 255, 0.18);
-  box-shadow: 0 0 30px rgba(40, 123, 255, 0.35);
-}
-
-.discipline-item.is-selected::before {
-  background: linear-gradient(90deg, var(--color-primary-blue), var(--color-cosmic-purple));
-}
-
-.disc-header-row {
-  width: 100%;
+.ig-feature-event__top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  gap: 16px;
+  flex-wrap: wrap;
 }
 
-.disc-icon-badge {
-  width: 44px;
-  height: 44px;
+.ig-feature-event__facts {
   display: flex;
   align-items: center;
-  justify-content: center;
-  background: rgba(40, 123, 255, 0.15);
-  border: 1px solid rgba(40, 123, 255, 0.45);
-  border-radius: 4px;
+  gap: 20px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  flex-wrap: wrap;
 }
 
-.disc-icon {
-  color: var(--color-ice-blue);
-}
-
-.disc-status-tag {
+.ig-feature-event__facts span {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-family: var(--font-athletic);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--color-ice-blue);
-  background: rgba(40, 123, 255, 0.14);
-  padding: 4px 10px;
-  border-radius: 2px;
-  border: 1px solid rgba(40, 123, 255, 0.35);
 }
 
-.tag-pulsar {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-ice-blue);
-  box-shadow: 0 0 6px var(--color-primary-blue);
-}
-
-.disc-info {
-  margin-bottom: 16px;
-}
-
-.disc-name {
-  display: block;
-  font-family: var(--font-athletic);
-  letter-spacing: 0.1em;
-  color: #ffffff;
-  font-size: 1.35rem;
-  margin-bottom: 4px;
-}
-
-.disc-category-tag {
-  display: block;
-  font-family: var(--font-athletic);
-  font-size: 0.74rem;
-  color: var(--color-ice-blue);
-  letter-spacing: 0.14em;
-  margin-bottom: 6px;
-  font-weight: 600;
-}
-
-.disc-venue {
-  font-size: 0.85rem;
-  color: var(--text-secondary);
-  line-height: 1.4;
-  display: block;
-}
-
-.disc-card-footer {
+.ig-feature-event__bottom {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: space-between;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  padding-top: 12px;
-  margin-top: auto;
-}
-
-.disc-levels-pill {
-  font-size: 0.75rem;
-  font-family: var(--font-athletic);
-  color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.05);
-  padding: 4px 10px;
-  border-radius: 2px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-}
-
-.disc-select-prompt {
-  font-family: var(--font-athletic);
-  font-size: 0.74rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  color: var(--color-ice-blue);
-}
-
-/* Detail Card */
-.discipline-detail-card {
-  background: var(--bg-navy);
-  border: 1px solid rgba(40, 123, 255, 0.38);
-  padding: 34px;
-  border-radius: 6px;
-  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.6);
-  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
-}
-
-.detail-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  gap: 28px;
   flex-wrap: wrap;
-  margin-bottom: 28px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding-bottom: 20px;
 }
 
-.detail-tag {
-  font-family: var(--font-athletic);
-  font-size: 0.78rem;
-  color: var(--color-ice-blue);
-  letter-spacing: 0.22em;
-  display: block;
-  margin-bottom: 6px;
+.ig-feature-event__subtitle {
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-orange);
+  margin-bottom: 8px;
 }
 
-.detail-title {
-  font-family: var(--font-athletic);
-  font-size: 2rem;
-  color: #ffffff;
-  letter-spacing: 0.06em;
+.ig-feature-event__title {
+  font-size: clamp(2.1rem, 4.5vw, 3.8rem);
+  font-weight: 700;
+  line-height: 0.98;
+  margin-bottom: 14px;
 }
 
-.detail-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 20px;
+.ig-feature-event__desc {
+  max-width: 560px;
+  color: var(--text-secondary);
+  font-size: 1rem;
 }
 
-.detail-cell {
-  background: rgba(8, 11, 24, 0.7);
-  border: 1px solid rgba(40, 123, 255, 0.18);
-  padding: 18px;
-  border-radius: 4px;
-  transition: border-color 0.2s;
-}
-
-.detail-cell:hover {
-  border-color: rgba(40, 123, 255, 0.5);
-}
-
-.cell-icon-label {
+/* Previous Events Horizontal Showcase */
+.ig-carousel-controls {
   display: flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
-  font-family: var(--font-athletic);
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  letter-spacing: 0.16em;
+  gap: 10px;
 }
 
-.detail-cell strong {
-  display: block;
-  color: #ffffff;
-  font-size: 0.98rem;
-  line-height: 1.45;
-}
-
-/* Facilities Section */
-.arena-facilities-section {
-  width: 100%;
-  max-width: 1280px;
-  margin: 30px auto 70px;
-  padding: 0 24px;
-}
-
-.facilities-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-  gap: 20px;
-}
-
-.facility-card {
-  background: var(--bg-card);
-  border: 1px solid var(--bg-card-border);
-  padding: 28px;
-  border-radius: 4px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: all 0.25s ease;
-  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
-}
-
-.facility-card:hover {
-  border-color: var(--color-primary-blue);
-  background: rgba(40, 123, 255, 0.1);
-  transform: translateY(-3px);
-  box-shadow: 0 6px 24px rgba(40, 123, 255, 0.25);
-}
-
-.facility-icon-wrap {
+.ig-arrow-btn {
   width: 44px;
   height: 44px;
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(40, 123, 255, 0.15);
-  border: 1px solid rgba(40, 123, 255, 0.4);
-  border-radius: 4px;
-  margin-bottom: 18px;
+  border: 1px solid var(--border-strong);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
-.facility-card h3 {
-  font-family: var(--font-athletic);
-  font-size: 1.18rem;
-  color: #ffffff;
-  letter-spacing: 0.08em;
-  margin-bottom: 12px;
+.ig-arrow-btn:hover {
+  background-color: var(--text-primary);
+  color: #0a0a0a;
+  border-color: var(--text-primary);
 }
 
-.facility-card p {
-  font-size: 0.92rem;
-  color: var(--text-secondary);
-  line-height: 1.55;
-  margin-bottom: 22px;
-}
-
-.facility-badge {
-  display: inline-block;
-  align-self: flex-start;
-  font-family: var(--font-athletic);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: var(--color-ice-blue);
-  background: rgba(40, 123, 255, 0.14);
-  padding: 5px 12px;
-  border-radius: 2px;
-  border: 1px solid rgba(40, 123, 255, 0.38);
-}
-
-/* Schedule Section */
-.arena-schedule-section {
+.ig-carousel-wrap {
   width: 100%;
-  max-width: 1280px;
-  margin: 30px auto 80px;
-  padding: 0 24px;
+  overflow: hidden;
 }
 
-.schedule-table-wrap {
-  width: 100%;
+.ig-carousel {
+  display: flex;
+  gap: 24px;
   overflow-x: auto;
-  background: var(--bg-card);
-  border: 1px solid var(--bg-card-border);
-  border-radius: 4px;
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+  scroll-snap-type: x mandatory;
+  padding: 0 clamp(20px, 4vw, 56px);
 }
 
-.schedule-table {
+.ig-prev-card {
+  flex: 0 0 clamp(300px, 42vw, 520px);
+  scroll-snap-align: start;
+  background-color: var(--bg-secondary);
+}
+
+.ig-prev-card__media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+
+.ig-prev-card__media img {
   width: 100%;
-  border-collapse: collapse;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ig-prev-card:hover .ig-prev-card__media img {
+  transform: scale(1.06);
+}
+
+.ig-prev-card__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.65), transparent 55%);
+}
+
+.ig-prev-card__body {
+  padding: 20px 22px 24px;
+}
+
+.ig-prev-card__meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--accent-orange);
+  margin-bottom: 8px;
+}
+
+.ig-prev-card__title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.ig-prev-card__sub {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+/* About */
+.ig-about__grid {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  gap: clamp(32px, 5vw, 80px);
+  align-items: start;
+}
+
+.ig-about__lead {
+  font-size: clamp(1.1rem, 1.8vw, 1.45rem);
+  line-height: 1.5;
+  color: var(--text-secondary);
+  margin-bottom: 40px;
+}
+
+.ig-about__stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  padding-top: 28px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ig-stat__num {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3vw, 2.6rem);
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ig-stat__label {
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* Footer */
+.ig-footer {
+  border-top: 1px solid var(--border-subtle);
+  padding: 64px 0 36px;
+  background-color: var(--bg-secondary);
+}
+
+.ig-footer__inner {
+  display: flex;
+  justify-content: space-between;
+  gap: 48px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+}
+
+.ig-footer__brand p {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+.ig-footer__cols {
+  display: flex;
+  gap: 56px;
+  flex-wrap: wrap;
+}
+
+.ig-footer__cols h4 {
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+  margin-bottom: 14px;
+}
+
+.ig-footer__cols button,
+.ig-footer__cols a,
+.ig-footer__cols span {
+  display: block;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
   text-align: left;
 }
 
-.schedule-table th {
-  background: rgba(16, 27, 61, 0.95);
-  padding: 18px 22px;
-  font-family: var(--font-athletic);
-  font-size: 0.84rem;
-  letter-spacing: 0.16em;
-  color: var(--color-ice-blue);
-  border-bottom: 1px solid rgba(40, 123, 255, 0.35);
+.ig-footer__cols button:hover,
+.ig-footer__cols a:hover {
+  color: var(--text-primary);
 }
 
-.schedule-table td {
-  padding: 18px 22px;
-  font-size: 0.94rem;
-  color: var(--text-secondary);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-}
-
-.schedule-table tr:hover td {
-  background: rgba(40, 123, 255, 0.08);
-}
-
-.sport-col strong {
-  font-family: var(--font-athletic);
-  color: #ffffff;
-  font-size: 1.08rem;
-  letter-spacing: 0.08em;
-}
-
-/* Schedule Filters */
-.schedule-filter-bar {
+.ig-footer__bottom {
   display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 24px;
+  border-top: 1px solid var(--border-subtle);
+  font-size: 0.78rem;
+  color: var(--text-muted);
   flex-wrap: wrap;
 }
 
-.schedule-filter-btn {
-  background: rgba(16, 27, 61, 0.6);
-  border: 1px solid rgba(40, 123, 255, 0.3);
+/* Sports Selection Page */
+.ig-sports-page {
+  padding: 120px 0 96px;
+  min-height: 100vh;
+}
+
+.ig-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-secondary);
-  font-family: var(--font-athletic);
-  font-size: 0.85rem;
-  letter-spacing: 0.12em;
-  padding: 10px 20px;
+  margin-bottom: 24px;
+  transition: color 0.2s ease;
+}
+
+.ig-back-link:hover {
+  color: var(--text-primary);
+}
+
+.ig-sports-header__row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 44px;
+  flex-wrap: wrap;
+}
+
+.ig-sports-header__title {
+  margin-top: 8px;
+  font-size: clamp(2.4rem, 5vw, 4.2rem);
+  font-weight: 700;
+  line-height: 0.96;
+}
+
+.ig-sports-header__sub {
+  max-width: 420px;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.ig-sports-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.ig-sport-panel {
+  background-color: var(--bg-secondary);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-subtle);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.ig-sport-panel.is-selected {
+  border-color: var(--accent-orange);
+}
+
+.ig-sport-panel__media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
   cursor: pointer;
-  border-radius: 4px;
-  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.schedule-filter-btn:hover {
-  border-color: rgba(40, 123, 255, 0.7);
-  color: #ffffff;
-  background: rgba(40, 123, 255, 0.15);
+.ig-sport-panel__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.schedule-filter-btn.active {
-  background: var(--color-primary-blue);
-  border-color: var(--color-primary-blue);
-  color: #ffffff;
-  box-shadow: 0 0 16px rgba(40, 123, 255, 0.5);
+.ig-sport-panel:hover .ig-sport-panel__media img {
+  transform: scale(1.06);
 }
 
-.schedule-actions {
+.ig-sport-panel__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(10, 10, 10, 0.85), transparent 55%);
+}
+
+.ig-sport-panel__num {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.ig-sport-panel__selected-pill {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background-color: var(--accent-lime);
+  color: #0a0a0a;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.ig-sport-panel__body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.ig-sport-panel__meta {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--accent-orange);
+  margin-bottom: 8px;
+}
+
+.ig-sport-panel__title {
+  font-size: 1.85rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.ig-sport-panel__desc {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  flex: 1;
+}
+
+.ig-sport-panel__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ig-select-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+}
+
+.ig-select-btn:hover {
+  border-color: var(--text-primary);
+}
+
+.ig-select-btn.is-selected {
+  background-color: var(--accent-orange);
+  border-color: var(--accent-orange);
+  color: #0a0a0a;
+}
+
+.ig-select-btn--lg {
+  flex: initial;
+  padding: 15px 22px;
+}
+
+.ig-details-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 14px;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.ig-details-btn:hover {
+  color: var(--text-primary);
+}
+
+.ig-selection-bar {
+  margin-top: 36px;
+  padding: 20px 24px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--accent-orange);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.ig-selection-bar__tags {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.ig-selection-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  background-color: var(--bg-elevated);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.ig-selection-tag span {
+  color: var(--accent-orange);
+}
+
+/* Sport Detail Page */
+.ig-detail-hero {
+  position: relative;
+  min-height: 76vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 120px 0 56px;
+  overflow: hidden;
+}
+
+.ig-detail-hero__media {
+  position: absolute;
+  inset: 0;
+}
+
+.ig-detail-hero__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.55);
+}
+
+.ig-detail-hero__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #0a0a0a 8%, rgba(10, 10, 10, 0.45) 60%, transparent);
+}
+
+.ig-detail-hero__content {
+  position: relative;
+  z-index: 1;
+}
+
+.ig-detail-hero__bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  flex-wrap: wrap;
+}
+
+.ig-detail-hero__meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+
+.ig-detail-hero__title {
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  font-weight: 700;
+  line-height: 0.92;
+  margin-bottom: 12px;
+}
+
+.ig-detail-hero__tagline {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.ig-detail-hero__actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ig-detail-facts {
+  background-color: var(--bg-secondary);
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 28px 0;
+}
+
+.ig-facts-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.ig-fact__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+.ig-fact__value {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.ig-detail-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 0.85fr;
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+
+.ig-detail-block {
+  margin-bottom: 52px;
+}
+
+.ig-detail-block h2 {
+  margin-top: 8px;
+  font-size: clamp(1.5rem, 2.5vw, 2.1rem);
+  margin-bottom: 18px;
+}
+
+.ig-detail-intro {
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.ig-detail-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ig-detail-list li {
+  display: flex;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  font-size: 0.96rem;
+}
+
+.ig-list-num {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--accent-orange);
+  flex-shrink: 0;
+}
+
+.ig-detail-aside {
+  position: sticky;
+  top: 100px;
+}
+
+.ig-aside-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ig-aside-card h3 {
+  font-size: 1.5rem;
+}
+
+.ig-aside-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--border-subtle);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ig-aside-rows div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 0.88rem;
+}
+
+.ig-aside-rows span {
+  color: var(--text-secondary);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .ig-sports-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ig-sport-panel__media {
+    aspect-ratio: 16 / 10;
+  }
+
+  .ig-facts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ig-detail-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ig-detail-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 768px) {
+  .ig-nav__links,
+  .ig-nav__cta {
+    display: none;
+  }
+
+  .ig-nav__mobile-toggle {
+    display: inline-flex;
+  }
+
+  .ig-about__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ig-about__stats {
+    grid-template-columns: 1fr;
+  }
+
+  .ig-facts-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Events Split: Upcoming & Past Nearby Each Other */
+.ig-events-split {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: clamp(28px, 4vw, 48px);
+  align-items: stretch;
+}
+
+.ig-events-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ig-section__header--compact {
+  margin-bottom: 24px;
+}
+
+.ig-carousel--compact {
+  padding: 0;
+  gap: 18px;
+}
+
+.ig-prev-card--compact {
+  flex: 0 0 clamp(260px, 78%, 360px);
+}
+
+/* Final Registration Page */
+.ig-reg-page {
+  padding: 120px 0 96px;
+  min-height: 100vh;
+}
+
+.ig-empty-state {
+  padding: 64px 32px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.ig-empty-state p {
+  max-width: 460px;
+  color: var(--text-secondary);
+}
+
+.ig-reg-layout {
+  display: grid;
+  grid-template-columns: 1.45fr 0.85fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: start;
+}
+
+.ig-reg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ig-reg-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+}
+
+.ig-reg-card__media img {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  object-fit: cover;
+}
+
+.ig-reg-card__body {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ig-reg-card__top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.ig-reg-card__top h2 {
+  margin-top: 4px;
+  font-size: 1.5rem;
+}
+
+.ig-remove-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  padding: 6px 10px;
+  border: 1px solid var(--border-subtle);
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.ig-remove-btn:hover {
+  color: var(--accent-orange);
+  border-color: var(--accent-orange);
+}
+
+.ig-reg-card__desc {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.ig-reg-card__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 20px;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+.ig-reg-card__facts span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.ig-reg-card__footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ig-reg-fee {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--accent-lime);
+}
+
+.ig-reg-card__actions {
   display: flex;
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
 }
 
-.table-calendar-btn {
-  display: inline-flex;
-  align-items: center;
+.ig-reg-aside {
+  position: sticky;
+  top: 100px;
+}
+
+.ig-reg-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ig-reg-form label {
+  display: flex;
+  flex-direction: column;
   gap: 6px;
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: var(--text-secondary);
-  font-family: var(--font-athletic);
-  font-size: 0.76rem;
-  font-weight: 600;
+}
+
+.ig-reg-form label span {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
   letter-spacing: 0.1em;
-  padding: 8px 14px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  border-radius: 3px;
-  text-decoration: none;
+  text-transform: uppercase;
+  color: var(--text-secondary);
 }
 
-.table-calendar-btn:hover {
-  background: rgba(40, 123, 255, 0.18);
-  border-color: rgba(40, 123, 255, 0.55);
-  color: var(--color-ice-blue);
-  box-shadow: 0 0 12px rgba(40, 123, 255, 0.3);
+.ig-reg-form input {
+  width: 100%;
+  padding: 12px 14px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 0.92rem;
 }
 
-.table-calendar-btn .btn-icon {
-  color: var(--color-ice-blue);
+.ig-reg-form input:focus {
+  outline: none;
+  border-color: var(--accent-orange);
 }
 
-.table-join-btn {
-  background: transparent;
-  border: 1px solid rgba(40, 123, 255, 0.45);
-  color: var(--color-ice-blue);
-  font-family: var(--font-athletic);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  padding: 8px 16px;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  clip-path: polygon(6px 0, 100% 0, 100% calc(100% - 6px), calc(100% - 6px) 100%, 0 100%, 0 6px);
-}
-
-.table-join-btn:hover {
-  background: var(--color-primary-blue);
-  color: #ffffff;
-  box-shadow: 0 0 16px rgba(40, 123, 255, 0.65);
-}
-
-/* Footer */
-.arena-footer {
-  border-top: 1px solid rgba(40, 123, 255, 0.18);
-  padding: 34px 24px;
-  margin-top: auto;
-  background: #050710;
-}
-
-.footer-content {
-  max-width: 1280px;
-  margin: 0 auto;
+.ig-reg-success {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-.footer-brand {
-  display: flex;
-  align-items: center;
+  flex-direction: column;
   gap: 12px;
 }
 
-.footer-brand-text {
+.ig-reg-success__icon {
+  color: var(--accent-lime);
+}
+
+.ig-reg-success p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 1024px) {
+  .ig-events-split,
+  .ig-reg-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .ig-reg-aside {
+    position: static;
+  }
+}
+
+@media (max-width: 640px) {
+  .ig-reg-card {
+    grid-template-columns: 1fr;
+  }
+
+  .ig-reg-card__media img {
+    height: 180px;
+  }
+}
+
+.ig-gradient-text {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Facilities Grid */
+.ig-facilities-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.ig-facility-card {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  padding: 24px;
   display: flex;
   flex-direction: column;
+  gap: 10px;
+  transition: border-color 0.25s ease, transform 0.25s ease;
 }
 
-.footer-brand-title {
-  font-family: var(--font-athletic);
-  font-weight: 900;
+.ig-facility-card:hover {
+  border-color: var(--accent-orange);
+  transform: translateY(-3px);
+}
+
+.ig-facility-card h3 {
   font-size: 1.15rem;
-  letter-spacing: 0.12em;
+  line-height: 1.2;
+}
+
+.ig-facility-card p {
+  font-size: 0.88rem;
+  color: var(--text-secondary);
+}
+
+/* Weekly Schedule */
+.ig-schedule-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ig-filter-btn {
+  padding: 8px 14px;
+  border: 1px solid var(--border-subtle);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.ig-filter-btn.is-active,
+.ig-filter-btn:hover {
+  background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+  border-color: transparent;
   color: #ffffff;
-  line-height: 1.1;
 }
 
-.footer-brand-est {
-  font-family: var(--font-athletic);
-  font-weight: 700;
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  color: var(--color-ice-blue);
+.ig-schedule-table {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--border-subtle);
 }
 
-.footer-copyright {
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  letter-spacing: 0.08em;
+.ig-schedule-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr 1.4fr auto;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  font-size: 0.92rem;
 }
 
-/* Modal Styles */
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(4, 7, 18, 0.9);
-  backdrop-filter: blur(12px);
+.ig-schedule-row strong {
+  font-family: var(--font-display);
+  letter-spacing: 0.06em;
+}
+
+.ig-schedule-row span {
+  color: var(--text-secondary);
+}
+
+.ig-schedule-row__actions {
   display: flex;
   align-items: center;
+  gap: 10px;
+}
+
+@media (max-width: 1024px) {
+  .ig-facilities-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .ig-schedule-row {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .ig-facilities-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ig-schedule-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@keyframes igSpinClockwise {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.ig-hero__revolving-logo {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: clamp(320px, 46vw, 620px);
+  height: clamp(320px, 46vw, 620px);
+  object-fit: cover;
+  border-radius: 50%;
+  opacity: 0.22;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  animation: igSpinClockwise 36s linear infinite;
+}
+
+/* Centered HUD Hero */
+.ig-hero--centered {
+  align-items: center;
   justify-content: center;
-  z-index: 200;
-  padding: 20px;
-  animation: fadeInModal 0.2s ease-out;
+  text-align: center;
+  min-height: 100vh;
 }
 
-@keyframes fadeInModal {
-  from { opacity: 0; }
-  to { opacity: 1; }
+.ig-hero__content--centered {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
 }
 
-.modal-card {
-  position: relative;
-  background: #0E1633;
-  border: 1px solid rgba(40, 123, 255, 0.45);
-  box-shadow: 0 0 60px rgba(40, 123, 255, 0.35);
-  width: 100%;
-  max-width: 540px;
-  padding: 36px 30px;
-  border-radius: 4px;
-  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
-}
-
-.modal-close-btn {
-  position: absolute;
-  top: 18px;
-  right: 18px;
-  background: transparent;
-  border: none;
+.ig-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(59, 130, 246, 0.35);
+  background: rgba(10, 15, 31, 0.72);
+  font-family: var(--font-display);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
   color: var(--text-secondary);
-  cursor: pointer;
-  padding: 6px;
-  transition: color 0.2s;
 }
 
-.modal-close-btn:hover {
-  color: var(--color-ice-blue);
+.ig-hero__title--italic {
+  font-style: italic;
+  margin-bottom: 4px;
 }
 
-.modal-header {
-  margin-bottom: 24px;
+.ig-hero__tagline {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  letter-spacing: 0.14em;
+  color: var(--text-secondary);
 }
 
-.modal-title {
-  font-family: var(--font-athletic);
-  font-size: 1.85rem;
-  color: #ffffff;
-  letter-spacing: 0.06em;
+.ig-hero__actions--centered {
+  justify-content: center;
+  margin-top: 8px;
+}
+
+.ig-hero__hud-ring {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: clamp(340px, 48vw, 640px);
+  height: clamp(340px, 48vw, 640px);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(59, 130, 246, 0.18);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ig-hud-tick {
+  position: absolute;
+  background-color: var(--accent-lime);
+  border-radius: 2px;
+}
+
+.ig-hud-tick--top {
+  top: -6px;
+  left: 50%;
+  width: 14px;
+  height: 3px;
+  transform: translateX(-50%);
+}
+
+.ig-hud-tick--bottom {
+  bottom: -6px;
+  left: 50%;
+  width: 14px;
+  height: 3px;
+  transform: translateX(-50%);
+}
+
+.ig-hud-tick--left {
+  left: -6px;
+  top: 50%;
+  width: 3px;
+  height: 14px;
+  transform: translateY(-50%);
+}
+
+.ig-hud-tick--right {
+  right: -6px;
+  top: 50%;
+  width: 3px;
+  height: 14px;
+  transform: translateY(-50%);
+}
+
+/* Admin Panel */
+.ig-admin-page {
+  padding: 120px 0 96px;
+  min-height: 100vh;
+}
+
+.ig-admin-gate {
+  max-width: 420px;
+  margin: 40px auto;
+  padding: 36px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ig-admin-gate__icon {
+  color: var(--accent-orange);
+}
+
+.ig-admin-gate h1 {
+  font-size: 2rem;
+}
+
+.ig-admin-gate p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+}
+
+.ig-admin-gate__form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.ig-admin-gate__form input {
+  padding: 12px 14px;
+  background-color: var(--bg-primary);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  font-family: inherit;
+}
+
+.ig-admin-error {
+  font-size: 0.82rem;
+  color: #f87171;
+}
+
+.ig-admin-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ig-admin-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.ig-admin-stat {
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  padding: 20px;
+}
+
+.ig-admin-stat span {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
   margin-bottom: 6px;
 }
 
-.modal-sub {
-  font-size: 0.92rem;
-  color: var(--text-secondary);
+.ig-admin-stat strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
 }
 
-.join-form {
+.ig-admin-toolbar {
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
   gap: 16px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
 }
 
-.form-group {
+.ig-admin-search {
   display: flex;
-  flex-direction: column;
-  gap: 6px;
-  flex: 1;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  min-width: 260px;
 }
 
-.form-row {
-  display: flex;
-  gap: 16px;
-}
-
-.form-group label {
-  font-family: var(--font-athletic);
-  font-size: 0.75rem;
-  letter-spacing: 0.16em;
-  color: var(--color-ice-blue);
-}
-
-.form-group input,
-.form-group select {
-  background: rgba(16, 27, 61, 0.95);
-  border: 1px solid rgba(40, 123, 255, 0.25);
-  color: #ffffff;
-  font-family: var(--font-sans);
-  padding: 12px 14px;
-  border-radius: 4px;
-  font-size: 0.95rem;
-  transition: all 0.2s ease;
-  outline: none;
-}
-
-.form-group input:focus,
-.form-group select:focus {
-  border-color: var(--color-primary-blue);
-  box-shadow: 0 0 14px rgba(40, 123, 255, 0.5);
-}
-
-.submit-reg-btn {
-  margin-top: 10px;
+.ig-admin-search input {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  font-family: inherit;
   width: 100%;
 }
 
-.form-success-box {
+.ig-admin-search input:focus {
+  outline: none;
+}
+
+.ig-admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-secondary);
+}
+
+.ig-admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  text-align: left;
+}
+
+.ig-admin-table th,
+.ig-admin-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.ig-admin-table th {
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.ig-admin-id {
+  font-family: var(--font-display);
+  color: var(--accent-lime);
+}
+
+.ig-admin-muted {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.ig-admin-badges {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ig-admin-badge {
+  padding: 3px 8px;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 768px) {
+  .ig-admin-stats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Club Members Section */
+.ig-members-grid {
+  display: flex;
+  gap: 16px;
+  align-items: stretch;
+}
+
+.ig-member-card {
+  flex: 1 1 0%;
+  min-width: 0;
+  height: 360px;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
   display: flex;
   flex-direction: column;
+  cursor: pointer;
+  overflow: hidden;
+  transition: flex 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.ig-members-grid:hover .ig-member-card:not(.is-expanded) {
+  flex: 0.8 1 0%;
+}
+
+.ig-member-card:hover {
+  border-color: var(--accent-orange);
+}
+
+.ig-member-card.is-expanded {
+  flex: 2.4 1 0%;
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  border-color: var(--accent-orange);
+}
+
+.ig-member-card__media {
+  position: relative;
+  aspect-ratio: 4 / 4.2;
+  overflow: hidden;
+}
+
+.ig-member-card.is-expanded .ig-member-card__media {
+  aspect-ratio: auto;
+  height: 100%;
+}
+
+.ig-member-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform 0.5s ease;
+}
+
+.ig-member-card:hover .ig-member-card__media img {
+  transform: scale(1.04);
+}
+
+.ig-member-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: inline-flex;
   align-items: center;
-  text-align: center;
-  padding: 24px 12px;
-  gap: 16px;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background-color: var(--accent-lime);
+  color: #060914;
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.form-success-box h3 {
-  font-family: var(--font-athletic);
-  font-size: 1.6rem;
-  color: #ffffff;
-  letter-spacing: 0.08em;
+.ig-member-card__body {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
 }
 
-.form-success-box p {
+.ig-member-card__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.ig-member-card__head h3 {
+  font-size: 1.15rem;
+}
+
+.ig-member-card__role {
+  font-size: 0.84rem;
+  color: var(--accent-orange-hover);
+  margin-top: 2px;
+}
+
+.ig-member-close {
+  color: var(--text-muted);
+  padding: 4px;
+}
+
+.ig-member-close:hover {
+  color: var(--text-primary);
+}
+
+.ig-member-card__expanded {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.ig-member-card__bio {
+  font-size: 0.88rem;
   color: var(--text-secondary);
-  font-size: 0.95rem;
-  line-height: 1.6;
-  max-width: 440px;
+  line-height: 1.55;
 }
 
-/* Responsiveness */
-@media (max-width: 820px) {
-  .arena-nav {
-    display: none;
+.ig-member-focus-label {
+  font-family: var(--font-display);
+  font-size: 0.68rem;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.ig-member-focus-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ig-member-focus-tags span {
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  background-color: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.ig-member-card__socials {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  gap: 8px;
+}
+
+.ig-member-card__socials a {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
+  transition: all 0.2s ease;
+}
+
+.ig-member-card__socials a:hover {
+  border-color: var(--accent-orange);
+  color: var(--text-primary);
+}
+
+@media (max-width: 1100px) {
+  .ig-members-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
   }
-  .mobile-menu-toggle-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
+
+  .ig-member-card {
+    height: auto;
   }
-  .arena-header {
-    padding: 14px 20px;
-  }
-  .form-row {
-    flex-direction: column;
-    gap: 16px;
-  }
-  .disciplines-banner-grid {
+
+  .ig-member-card.is-expanded {
     grid-template-columns: 1fr;
   }
+}
+
+@media (max-width: 480px) {
+  .ig-members-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .ig-member-card__body {
+    padding: 12px;
+    gap: 6px;
+  }
+
+  .ig-member-card__head h3 {
+    font-size: 0.95rem;
+  }
+
+  .ig-member-card__role {
+    font-size: 0.75rem;
+  }
+}
+
+@keyframes igMemberReveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ig-member-card__expanded {
+  animation: igMemberReveal 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
