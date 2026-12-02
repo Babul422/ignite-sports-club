@@ -20,10 +20,10 @@
   position: absolute;
   inset: -20%;
   background: 
-    radial-gradient(circle at center, transparent 30%, rgba(8, 11, 24, 0.82) 85%),
+    radial-gradient(circle at center, transparent 30%, rgba(18, 17, 16, 0.82) 85%),
     repeating-conic-gradient(
       from 0deg,
-      rgba(40, 123, 255, 0.05) 0deg 2deg,
+      rgba(197, 121, 75, 0.05) 0deg 2deg,
       transparent 2deg 15deg
     );
   pointer-events: none;
@@ -75,8 +75,8 @@
   object-fit: contain;
   border-radius: 12px;
   filter: 
-    drop-shadow(0 0 30px rgba(40, 123, 255, 0.75))
-    drop-shadow(0 0 50px rgba(139, 92, 246, 0.45));
+    drop-shadow(0 0 30px rgba(197, 121, 75, 0.75))
+    drop-shadow(0 0 50px rgba(93, 56, 39, 0.45));
   user-select: none;
   pointer-events: none;
 }
@@ -88,7 +88,7 @@
   flex-direction: column;
   align-items: center;
   padding: 10px 20px;
-  background: radial-gradient(ellipse at center, rgba(16, 27, 61, 0.75) 0%, transparent 80%);
+  background: radial-gradient(ellipse at center, rgba(31, 24, 21, 0.75) 0%, transparent 80%);
   border-radius: 12px;
 }
 
@@ -97,8 +97,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(40, 123, 255, 0.14);
-  border: 1px solid rgba(40, 123, 255, 0.45);
+  background: rgba(197, 121, 75, 0.14);
+  border: 1px solid rgba(197, 121, 75, 0.45);
   color: var(--color-ice-blue);
   font-family: var(--font-athletic);
   font-size: 0.82rem;
@@ -108,7 +108,7 @@
   margin-bottom: 12px;
   border-radius: 2px;
   clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px);
-  box-shadow: 0 0 16px rgba(40, 123, 255, 0.3);
+  box-shadow: 0 0 16px rgba(197, 121, 75, 0.3);
 }
 
 .ticker-dot {
@@ -137,7 +137,7 @@
   line-height: 1.05;
   margin-bottom: 10px;
   text-shadow: 
-    0 0 25px rgba(40, 123, 255, 0.6),
+    0 0 25px rgba(197, 121, 75, 0.6),
     0 4px 14px rgba(0, 0, 0, 0.9);
 }
 
@@ -180,8 +180,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(16, 27, 61, 0.7);
-  border: 1px solid rgba(40, 123, 255, 0.3);
+  background: rgba(31, 24, 21, 0.7);
+  border: 1px solid rgba(197, 121, 75, 0.3);
   color: var(--text-secondary);
   font-family: var(--font-athletic);
   font-size: 0.75rem;

@@ -15,7 +15,7 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: radial-gradient(circle at center, transparent 40%, rgba(8, 11, 24, 0.88) 90%);
+  background: radial-gradient(circle at center, transparent 40%, rgba(18, 17, 16, 0.88) 90%);
   z-index: 5;
 }
 
@@ -23,7 +23,7 @@
 .arena-warp-flash {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(40, 123, 255, 0.8) 0%, rgba(139, 92, 246, 0.55) 45%, #080B18 80%);
+  background: radial-gradient(circle at center, rgba(197, 121, 75, 0.8) 0%, rgba(93, 56, 39, 0.55) 45%, #121110 80%);
   z-index: 50;
   pointer-events: none;
   animation: warpFlash 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;

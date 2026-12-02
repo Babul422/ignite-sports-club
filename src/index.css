@@ -1,27 +1,49 @@
-:root {
-  /* Official IGNITE Sports Club Color System */
-  --bg-midnight: #080B18;
-  --bg-navy: #101B3D;
-  --bg-navy-elevated: #16244F;
-  --bg-card: rgba(16, 27, 61, 0.88);
-  --bg-card-border: rgba(40, 123, 255, 0.28);
-  
-  --color-primary-blue: #287BFF;
-  --color-cosmic-purple: #8B5CF6;
-  --color-ice-blue: #62C7FF;
-  
-  --text-primary: #FFFFFF;
-  --text-secondary: #B7C0D8;
-  --text-muted: #8E9AB8;
-  
-  --accent-glow-blue: 0 0 25px rgba(40, 123, 255, 0.55);
-  --accent-glow-purple: 0 0 25px rgba(139, 92, 246, 0.55);
-  --accent-glow-ice: 0 0 20px rgba(98, 199, 255, 0.6);
-  --accent-glow-strong: 0 0 50px rgba(40, 123, 255, 0.8);
+@font-face {
+  font-family: "Archivo Wide";
+  src: url("https://fonts.gstatic.com/s/archivo/v25/k3kQo8UDI-1M0wlSfdnoLg.woff2") format("woff2");
+  font-weight: 300 600;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
 
-  --font-display: 'Syne', sans-serif;
-  --font-athletic: 'Chakra Petch', 'Outfit', sans-serif;
-  --font-sans: 'Outfit', sans-serif;
+@font-face {
+  font-family: "Onest";
+  src: url("https://fonts.gstatic.com/s/onest/v11/gNMKW3F-SZuj7xmf-HY.woff2") format("woff2");
+  font-weight: 400 500;
+  font-display: swap;
+}
+
+:root {
+  /* IGNITE Foundry Copper & Stone Color System */
+  --deep: #121110;
+  --dark: #1F1815;
+  --accent: #5D3827;
+  --soft: #C5794B;
+  --light: #EDE3DA;
+
+  /* Semantic Theme Tokens (replacing legacy blue/purple palette) */
+  --bg-midnight: #121110;
+  --bg-navy: #1F1815;
+  --bg-navy-elevated: #2A201B;
+  --bg-card: rgba(31, 24, 21, 0.88);
+  --bg-card-border: rgba(237, 227, 218, 0.14);
+
+  --color-primary-blue: #C5794B;
+  --color-cosmic-purple: #5D3827;
+  --color-ice-blue: #EDE3DA;
+
+  --text-primary: #EDE3DA;
+  --text-secondary: rgba(237, 227, 218, 0.82);
+  --text-muted: rgba(237, 227, 218, 0.56);
+
+  --accent-glow-blue: 0 0 25px rgba(197, 121, 75, 0.42);
+  --accent-glow-purple: 0 0 25px rgba(93, 56, 39, 0.55);
+  --accent-glow-ice: 0 0 20px rgba(237, 227, 218, 0.35);
+  --accent-glow-strong: 0 0 46px rgba(197, 121, 75, 0.65);
+
+  --font-display: 'Archivo Wide', 'Syne', sans-serif;
+  --font-athletic: 'Archivo Wide', 'Chakra Petch', sans-serif;
+  --font-sans: 'Onest', system-ui, sans-serif;
 }
 
 * {
@@ -30,12 +52,17 @@
   padding: 0;
 }
 
-html, body {
+html {
   width: 100%;
-  height: 100%;
-  overflow-x: hidden;
-  background-color: var(--bg-midnight);
-  color: var(--text-primary);
+  overflow-x: clip;
+}
+
+body {
+  width: 100%;
+  min-height: 100%;
+  overflow-x: clip;
+  background-color: var(--deep);
+  color: var(--light);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -45,7 +72,7 @@ html, body {
   width: 100%;
   min-height: 100vh;
   position: relative;
-  background-color: var(--bg-midnight);
+  background-color: var(--deep);
   display: flex;
   flex-direction: column;
 }
@@ -53,39 +80,40 @@ html, body {
 /* Athletic Typography Utility */
 .sports-glitch-text {
   font-family: var(--font-athletic);
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-/* Cyber-Cut Athletic Buttons */
+/* Forged Copper-Cut Buttons */
 .sports-cut-button {
   position: relative;
   font-family: var(--font-athletic);
   text-transform: uppercase;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  padding: 14px 34px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  padding: 13px 28px;
   border: none;
   cursor: pointer;
-  transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
-  clip-path: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  clip-path: polygon(12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%, 0 12px);
   user-select: none;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 10px;
+  min-height: 44px;
 }
 
 .sports-cut-button.primary {
-  background: linear-gradient(135deg, var(--color-primary-blue) 0%, var(--color-cosmic-purple) 100%);
-  color: #ffffff;
-  box-shadow: 0 4px 22px rgba(40, 123, 255, 0.45);
+  background: linear-gradient(135deg, var(--soft) 0%, var(--accent) 100%);
+  color: var(--light);
+  box-shadow: 0 4px 22px rgba(197, 121, 75, 0.35);
 }
 
 .sports-cut-button.primary:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 6px 32px rgba(40, 123, 255, 0.7), 0 0 20px rgba(139, 92, 246, 0.4);
-  filter: brightness(1.12);
+  box-shadow: 0 6px 30px rgba(197, 121, 75, 0.55), 0 0 18px rgba(93, 56, 39, 0.45);
+  filter: brightness(1.1);
 }
 
 .sports-cut-button.primary:active {
@@ -93,17 +121,17 @@ html, body {
 }
 
 .sports-cut-button.secondary {
-  background: rgba(16, 27, 61, 0.85);
-  color: var(--color-ice-blue);
-  border: 1px solid rgba(40, 123, 255, 0.45);
+  background: rgba(31, 24, 21, 0.88);
+  color: var(--light);
+  border: 1px solid rgba(237, 227, 218, 0.24);
   backdrop-filter: blur(8px);
 }
 
 .sports-cut-button.secondary:hover {
-  background: rgba(40, 123, 255, 0.16);
-  border-color: var(--color-ice-blue);
-  color: #ffffff;
-  box-shadow: 0 0 22px rgba(40, 123, 255, 0.35);
+  background: rgba(197, 121, 75, 0.16);
+  border-color: var(--soft);
+  color: var(--light);
+  box-shadow: 0 0 22px rgba(197, 121, 75, 0.28);
   transform: translateY(-2px);
 }
 

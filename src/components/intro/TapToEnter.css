@@ -4,7 +4,7 @@
   inset: 0;
   width: 100vw;
   height: 100vh;
-  background-color: #080B18;
+  background-color: #121110;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -19,7 +19,7 @@
 }
 
 .tap-to-enter-screen:focus-visible .circular-pulse-outer {
-  outline: 2px solid #62C7FF;
+  outline: 2px solid #EDE3DA;
   outline-offset: 8px;
 }
 
@@ -49,14 +49,14 @@
 
 .tap-light-ray.ray-left {
   left: 20%;
-  background: linear-gradient(180deg, #287BFF 0%, transparent 85%);
+  background: linear-gradient(180deg, #C5794B 0%, transparent 85%);
   transform: rotate(24deg);
   animation-delay: 0s;
 }
 
 .tap-light-ray.ray-right {
   right: 20%;
-  background: linear-gradient(180deg, #8B5CF6 0%, transparent 85%);
+  background: linear-gradient(180deg, #5D3827 0%, transparent 85%);
   transform: rotate(-24deg);
   animation-delay: -3s;
 }
@@ -64,7 +64,7 @@
 .tap-light-ray.ray-center {
   left: 50%;
   margin-left: -80px;
-  background: linear-gradient(180deg, #62C7FF 0%, transparent 75%);
+  background: linear-gradient(180deg, #EDE3DA 0%, transparent 75%);
   transform: rotate(0deg);
   animation-delay: -1.5s;
   opacity: 0.12;
@@ -93,8 +93,8 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(16, 27, 61, 0.7);
-  border: 1px solid rgba(40, 123, 255, 0.3);
+  background: rgba(31, 24, 21, 0.7);
+  border: 1px solid rgba(197, 121, 75, 0.3);
   color: #B7C0D8;
   font-size: 11px;
   font-weight: 700;
@@ -107,19 +107,19 @@
 }
 
 .tap-hud-btn:hover {
-  background: rgba(40, 123, 255, 0.2);
-  border-color: #62C7FF;
+  background: rgba(197, 121, 75, 0.2);
+  border-color: #EDE3DA;
   color: #FFFFFF;
   transform: translateY(-1px);
 }
 
 .tap-hud-btn.skip-link {
-  border-color: rgba(139, 92, 246, 0.35);
+  border-color: rgba(93, 56, 39, 0.35);
 }
 
 .tap-hud-btn.skip-link:hover {
-  background: rgba(139, 92, 246, 0.2);
-  border-color: #8B5CF6;
+  background: rgba(93, 56, 39, 0.2);
+  border-color: #5D3827;
 }
 
 /* Center Interactive Target Indicator */
@@ -140,8 +140,8 @@
   width: 90px;
   height: 90px;
   border-radius: 50%;
-  border: 1.5px solid rgba(40, 123, 255, 0.4);
-  box-shadow: 0 0 25px rgba(40, 123, 255, 0.25), inset 0 0 15px rgba(139, 92, 246, 0.2);
+  border: 1.5px solid rgba(197, 121, 75, 0.4);
+  box-shadow: 0 0 25px rgba(197, 121, 75, 0.25), inset 0 0 15px rgba(93, 56, 39, 0.2);
   animation: pulseRingOuter 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
   transition: all 0.3s ease;
 }
@@ -152,7 +152,7 @@
   width: 66px;
   height: 66px;
   border-radius: 50%;
-  border: 1px dashed rgba(98, 199, 255, 0.6);
+  border: 1px dashed rgba(237, 227, 218, 0.6);
   animation: rotateMiddle 12s linear infinite;
 }
 
@@ -162,11 +162,11 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: radial-gradient(circle, #62C7FF 0%, #287BFF 60%, rgba(139, 92, 246, 0.5) 100%);
+  background: radial-gradient(circle, #EDE3DA 0%, #C5794B 60%, rgba(93, 56, 39, 0.5) 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 0 20px #287BFF, 0 0 40px #8B5CF6;
+  box-shadow: 0 0 20px #C5794B, 0 0 40px #5D3827;
   animation: pulseCoreGlow 2.2s ease-in-out infinite alternate;
   transition: all 0.3s ease;
 }
@@ -181,19 +181,19 @@
 
 /* Hover States for Interactive Feel */
 .tap-to-enter-screen:hover .circular-pulse-outer {
-  border-color: #62C7FF;
+  border-color: #EDE3DA;
   transform: scale(1.12);
-  box-shadow: 0 0 35px rgba(40, 123, 255, 0.55), inset 0 0 25px rgba(139, 92, 246, 0.4);
+  box-shadow: 0 0 35px rgba(197, 121, 75, 0.55), inset 0 0 25px rgba(93, 56, 39, 0.4);
 }
 
 .tap-to-enter-screen:hover .circular-pulse-core {
   transform: scale(1.15);
-  box-shadow: 0 0 30px #62C7FF, 0 0 50px #8B5CF6;
+  box-shadow: 0 0 30px #EDE3DA, 0 0 50px #5D3827;
 }
 
 .tap-to-enter-screen:hover .tap-title {
   color: #FFFFFF;
-  text-shadow: 0 0 25px rgba(98, 199, 255, 0.9), 0 0 50px rgba(139, 92, 246, 0.7);
+  text-shadow: 0 0 25px rgba(237, 227, 218, 0.9), 0 0 50px rgba(93, 56, 39, 0.7);
   letter-spacing: 0.42em;
 }
 
@@ -229,7 +229,7 @@
   color: #FFFFFF;
   text-transform: uppercase;
   margin: 0 0 10px 0;
-  text-shadow: 0 0 20px rgba(40, 123, 255, 0.7), 0 0 45px rgba(139, 92, 246, 0.45);
+  text-shadow: 0 0 20px rgba(197, 121, 75, 0.7), 0 0 45px rgba(93, 56, 39, 0.45);
   transition: all 0.35s ease;
 }
 
@@ -248,15 +248,15 @@
   width: 4px;
   height: 4px;
   border-radius: 50%;
-  background: #62C7FF;
-  box-shadow: 0 0 6px #62C7FF;
+  background: #EDE3DA;
+  box-shadow: 0 0 6px #EDE3DA;
 }
 
 .tap-instruction-pill {
   margin-top: 36px;
   padding: 6px 18px;
-  background: rgba(16, 27, 61, 0.5);
-  border: 1px solid rgba(40, 123, 255, 0.25);
+  background: rgba(31, 24, 21, 0.5);
+  border: 1px solid rgba(197, 121, 75, 0.25);
   border-radius: 999px;
   font-size: 10px;
   font-weight: 600;

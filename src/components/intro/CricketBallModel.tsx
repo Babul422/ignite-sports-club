@@ -65,7 +65,7 @@ export const CricketBallModel: React.FC<CricketBallProps> = ({
         {glowIntensity > 1.2 && (
           <mesh rotation={[Math.PI / 2, 0, 0]}>
             <torusGeometry args={[0.94, 0.015, 12, 48]} />
-            <meshBasicMaterial color="#62C7FF" transparent opacity={0.7} />
+            <meshBasicMaterial color="#EDE3DA" transparent opacity={0.7} />
           </mesh>
         )}
       </group>

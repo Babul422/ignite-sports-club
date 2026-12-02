@@ -44,7 +44,7 @@ export const FireTransitionOverlay: React.FC<FireTransitionOverlayProps> = ({
       dist: 50 + Math.random() * Math.max(width, height) * 0.45,
       speed: 1.5 + Math.random() * 3.5,
       radius: 1.5 + Math.random() * 3.0,
-      color: Math.random() > 0.5 ? '#287BFF' : Math.random() > 0.3 ? '#8B5CF6' : '#62C7FF',
+      color: Math.random() > 0.5 ? '#C5794B' : Math.random() > 0.3 ? '#5D3827' : '#EDE3DA',
       alpha: 0.2 + Math.random() * 0.7,
       spiralDir: Math.random() > 0.5 ? 1 : -1,
     }));
@@ -67,10 +67,10 @@ export const FireTransitionOverlay: React.FC<FireTransitionOverlayProps> = ({
         cy,
         flameRadius
       );
-      grad.addColorStop(0, 'rgba(98, 199, 255, 0.45)');
-      grad.addColorStop(0.3, 'rgba(40, 123, 255, 0.35)');
-      grad.addColorStop(0.65, 'rgba(139, 92, 246, 0.25)');
-      grad.addColorStop(1, 'rgba(8, 11, 24, 0)');
+      grad.addColorStop(0, 'rgba(237, 227, 218, 0.45)');
+      grad.addColorStop(0.3, 'rgba(197, 121, 75, 0.35)');
+      grad.addColorStop(0.65, 'rgba(93, 56, 39, 0.25)');
+      grad.addColorStop(1, 'rgba(18, 17, 16, 0)');
 
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, width, height);

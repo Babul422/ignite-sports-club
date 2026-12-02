@@ -45,7 +45,7 @@ export const TapToEnter: React.FC<TapToEnterProps> = ({
       vx: (Math.random() - 0.5) * 0.35,
       vy: -Math.random() * 0.45 - 0.15,
       opacity: Math.random() * 0.6 + 0.2,
-      color: Math.random() > 0.5 ? '#287BFF' : '#8B5CF6',
+      color: Math.random() > 0.5 ? '#C5794B' : '#5D3827',
     }));
 
     let time = 0;
@@ -65,9 +65,9 @@ export const TapToEnter: React.FC<TapToEnterProps> = ({
         cy,
         Math.max(width, height) * 0.65
       );
-      smokeGrad1.addColorStop(0, 'rgba(40, 123, 255, 0.12)');
-      smokeGrad1.addColorStop(0.45, 'rgba(139, 92, 246, 0.08)');
-      smokeGrad1.addColorStop(1, 'rgba(8, 11, 24, 0)');
+      smokeGrad1.addColorStop(0, 'rgba(197, 121, 75, 0.12)');
+      smokeGrad1.addColorStop(0.45, 'rgba(93, 56, 39, 0.08)');
+      smokeGrad1.addColorStop(1, 'rgba(18, 17, 16, 0)');
       ctx.fillStyle = smokeGrad1;
       ctx.fillRect(0, 0, width, height);
 
