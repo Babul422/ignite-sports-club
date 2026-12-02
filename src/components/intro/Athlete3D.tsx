@@ -187,26 +187,26 @@ export const Athlete3D: React.FC<Athlete3DProps> = ({
     <group ref={groupRef} position={position} rotation={rotation} scale={scale}>
       {/* Upper Torso & Head Rig */}
       <group ref={torsoRef} position={[0, 1.8, 0]}>
-        {/* Athletic Jersey (#101B3D deep navy with #287BFF electric blue & cosmic purple trim) */}
+        {/* Athletic Jersey (#1F1815 deep navy with #C5794B electric blue & cosmic purple trim) */}
         <mesh castShadow receiveShadow position={[0, 0, 0]}>
           <boxGeometry args={[0.72, 0.95, 0.42]} />
-          <meshStandardMaterial color="#101B3D" roughness={0.4} metalness={0.2} />
+          <meshStandardMaterial color="#1F1815" roughness={0.4} metalness={0.2} />
         </mesh>
 
         {/* Electric Blue Side Accents */}
         <mesh position={[0.37, 0, 0]}>
           <boxGeometry args={[0.04, 0.92, 0.4]} />
-          <meshBasicMaterial color="#287BFF" />
+          <meshBasicMaterial color="#C5794B" />
         </mesh>
         <mesh position={[-0.37, 0, 0]}>
           <boxGeometry args={[0.04, 0.92, 0.4]} />
-          <meshBasicMaterial color="#287BFF" />
+          <meshBasicMaterial color="#C5794B" />
         </mesh>
 
         {/* Team Number 26 on Jersey Chest */}
         <mesh position={[0, 0.1, 0.22]}>
           <planeGeometry args={[0.3, 0.22]} />
-          <meshBasicMaterial color="#62C7FF" />
+          <meshBasicMaterial color="#EDE3DA" />
         </mesh>
 
         {/* Neck & Head */}
@@ -219,7 +219,7 @@ export const Athlete3D: React.FC<Athlete3DProps> = ({
           {/* IGNITE Athletic Headband */}
           <mesh position={[0, 0.05, 0]}>
             <cylinderGeometry args={[0.23, 0.23, 0.08, 24]} />
-            <meshBasicMaterial color="#287BFF" />
+            <meshBasicMaterial color="#C5794B" />
           </mesh>
         </group>
 
@@ -227,7 +227,7 @@ export const Athlete3D: React.FC<Athlete3DProps> = ({
         <group ref={leftArmRef} position={[-0.45, 0.35, 0]}>
           <mesh castShadow position={[0, -0.3, 0]}>
             <cylinderGeometry args={[0.09, 0.08, 0.55, 16]} />
-            <meshStandardMaterial color="#101B3D" roughness={0.4} />
+            <meshStandardMaterial color="#1F1815" roughness={0.4} />
           </mesh>
           {/* Forearm & Hand */}
           <group position={[0, -0.58, 0]}>
@@ -242,7 +242,7 @@ export const Athlete3D: React.FC<Athlete3DProps> = ({
         <group ref={rightArmRef} position={[0.45, 0.35, 0]}>
           <mesh castShadow position={[0, -0.3, 0]}>
             <cylinderGeometry args={[0.09, 0.08, 0.55, 16]} />
-            <meshStandardMaterial color="#101B3D" roughness={0.4} />
+            <meshStandardMaterial color="#1F1815" roughness={0.4} />
           </mesh>
           {/* Right Forearm */}
           <group ref={rightForearmRef} position={[0, -0.58, 0]}>
@@ -262,7 +262,7 @@ export const Athlete3D: React.FC<Athlete3DProps> = ({
                 {/* Bat Handle with Purple Grip */}
                 <mesh position={[0, 0.3, 0]}>
                   <cylinderGeometry args={[0.035, 0.035, 0.45, 12]} />
-                  <meshStandardMaterial color="#8B5CF6" roughness={0.3} />
+                  <meshStandardMaterial color="#5D3827" roughness={0.3} />
                 </mesh>
                 {/* Willow Blade with Electric Blue Edge */}
                 <mesh castShadow position={[0, -0.42, 0]}>
@@ -271,7 +271,7 @@ export const Athlete3D: React.FC<Athlete3DProps> = ({
                 </mesh>
                 <mesh position={[0.09, -0.42, 0]}>
                   <boxGeometry args={[0.015, 0.95, 0.066]} />
-                  <meshBasicMaterial color="#287BFF" />
+                  <meshBasicMaterial color="#C5794B" />
                 </mesh>
               </group>
             )}
@@ -282,12 +282,12 @@ export const Athlete3D: React.FC<Athlete3DProps> = ({
                 {/* Shaft & Handle */}
                 <mesh position={[0, 0.45, 0]}>
                   <cylinderGeometry args={[0.02, 0.02, 0.85, 12]} />
-                  <meshStandardMaterial color="#287BFF" metalness={0.7} roughness={0.2} />
+                  <meshStandardMaterial color="#C5794B" metalness={0.7} roughness={0.2} />
                 </mesh>
                 {/* Racket Head Ring */}
                 <mesh position={[0, 1.05, 0]}>
                   <torusGeometry args={[0.24, 0.022, 12, 32]} />
-                  <meshStandardMaterial color="#62C7FF" metalness={0.8} roughness={0.15} />
+                  <meshStandardMaterial color="#EDE3DA" metalness={0.8} roughness={0.15} />
                 </mesh>
                 {/* String Mesh */}
                 <mesh position={[0, 1.05, 0]}>
@@ -302,7 +302,7 @@ export const Athlete3D: React.FC<Athlete3DProps> = ({
         {/* Athletic Shorts */}
         <mesh position={[0, -0.55, 0]}>
           <boxGeometry args={[0.74, 0.45, 0.44]} />
-          <meshStandardMaterial color="#080B18" roughness={0.5} />
+          <meshStandardMaterial color="#121110" roughness={0.5} />
         </mesh>
       </group>
 
@@ -321,7 +321,7 @@ export const Athlete3D: React.FC<Athlete3DProps> = ({
           {/* Athletic Cleat / Sneaker */}
           <mesh castShadow position={[0, -0.62, 0.1]}>
             <boxGeometry args={[0.16, 0.12, 0.36]} />
-            <meshStandardMaterial color="#287BFF" roughness={0.3} metalness={0.3} />
+            <meshStandardMaterial color="#C5794B" roughness={0.3} metalness={0.3} />
           </mesh>
         </group>
       </group>
@@ -341,7 +341,7 @@ export const Athlete3D: React.FC<Athlete3DProps> = ({
           {/* Athletic Cleat / Sneaker */}
           <mesh castShadow position={[0, -0.62, 0.1]}>
             <boxGeometry args={[0.16, 0.12, 0.36]} />
-            <meshStandardMaterial color="#8B5CF6" roughness={0.3} metalness={0.3} />
+            <meshStandardMaterial color="#5D3827" roughness={0.3} metalness={0.3} />
           </mesh>
         </group>
       </group>

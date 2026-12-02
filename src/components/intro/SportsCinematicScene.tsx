@@ -72,7 +72,7 @@ const FootballEnvironment: React.FC<{ progress: number; impactActive?: boolean }
       {/* Penalty Box Line in Electric Blue */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[2.5, 0.01, 0]}>
         <planeGeometry args={[0.08, 14]} />
-        <meshBasicMaterial color="#287BFF" />
+        <meshBasicMaterial color="#C5794B" />
       </mesh>
 
       {/* 3D Football Goal Frame at X: 5.8 */}
@@ -96,7 +96,7 @@ const FootballEnvironment: React.FC<{ progress: number; impactActive?: boolean }
         {/* 3D Goal Net Backing */}
         <mesh ref={netMeshRef} position={[1.0, 1.4, 0]}>
           <boxGeometry args={[1.8, 2.75, 4.8]} />
-          <meshBasicMaterial color="#62C7FF" wireframe transparent opacity={0.32} />
+          <meshBasicMaterial color="#EDE3DA" wireframe transparent opacity={0.32} />
         </mesh>
       </group>
 
@@ -166,7 +166,7 @@ const CricketEnvironment: React.FC<{ progress: number; impactActive?: boolean }>
       {/* Popping Crease in Cosmic Purple */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0.7, 0.01, 0]}>
         <planeGeometry args={[0.08, 3.0]} />
-        <meshBasicMaterial color="#8B5CF6" />
+        <meshBasicMaterial color="#5D3827" />
       </mesh>
 
       {/* 3 Wooden Stumps with Bails behind Batsman */}
@@ -202,7 +202,7 @@ const CricketEnvironment: React.FC<{ progress: number; impactActive?: boolean }>
       <pointLight
         ref={flashRef}
         position={[0.3, 0.7, 0.2]}
-        color="#62C7FF"
+        color="#EDE3DA"
         distance={8}
         intensity={0}
       />
@@ -250,16 +250,16 @@ const BadmintonEnvironment: React.FC<{ progress: number }> = ({ progress }) => {
         {/* Posts */}
         <mesh position={[0, 0.8, -3.2]}>
           <cylinderGeometry args={[0.04, 0.04, 1.6, 12]} />
-          <meshStandardMaterial color="#287BFF" />
+          <meshStandardMaterial color="#C5794B" />
         </mesh>
         <mesh position={[0, 0.8, 3.2]}>
           <cylinderGeometry args={[0.04, 0.04, 1.6, 12]} />
-          <meshStandardMaterial color="#287BFF" />
+          <meshStandardMaterial color="#C5794B" />
         </mesh>
         {/* Net Mesh */}
         <mesh position={[0, 1.15, 0]}>
           <boxGeometry args={[0.04, 0.85, 6.4]} />
-          <meshBasicMaterial color="#62C7FF" wireframe transparent opacity={0.4} />
+          <meshBasicMaterial color="#EDE3DA" wireframe transparent opacity={0.4} />
         </mesh>
         {/* Top White Tape */}
         <mesh position={[0, 1.58, 0]}>
@@ -337,7 +337,7 @@ const BasketballEnvironment: React.FC<{ progress: number }> = ({ progress }) => 
       {/* 3-Point Arc Line */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[-1.5, 0.01, 0]}>
         <ringGeometry args={[3.8, 3.88, 32, 1, -Math.PI / 2, Math.PI]} />
-        <meshBasicMaterial color="#287BFF" />
+        <meshBasicMaterial color="#C5794B" />
       </mesh>
 
       {/* Regulation Backboard, Rim & Net at X: -4.4 */}
@@ -345,7 +345,7 @@ const BasketballEnvironment: React.FC<{ progress: number }> = ({ progress }) => 
         {/* Support Post */}
         <mesh position={[-0.8, 2.2, 0]}>
           <boxGeometry args={[0.15, 4.4, 0.15]} />
-          <meshStandardMaterial color="#101B3D" />
+          <meshStandardMaterial color="#1F1815" />
         </mesh>
         {/* Glass Backboard */}
         <mesh position={[0, 3.4, 0]}>
@@ -362,7 +362,7 @@ const BasketballEnvironment: React.FC<{ progress: number }> = ({ progress }) => 
         {/* Target Box Border */}
         <mesh position={[0.04, 3.25, 0]}>
           <boxGeometry args={[0.02, 0.55, 0.65]} />
-          <meshBasicMaterial color="#62C7FF" wireframe />
+          <meshBasicMaterial color="#EDE3DA" wireframe />
         </mesh>
         {/* Orange Iron Rim at 3.05m Height */}
         <mesh position={[0.42, 3.05, 0]} rotation={[Math.PI / 2, 0, 0]}>
@@ -396,9 +396,9 @@ const BasketballEnvironment: React.FC<{ progress: number }> = ({ progress }) => 
 function createSeededVortexParticles(count: number) {
   const pos = new Float32Array(count * 3);
   const col = new Float32Array(count * 3);
-  const electricBlue = new THREE.Color('#287BFF');
-  const cosmicPurple = new THREE.Color('#8B5CF6');
-  const iceBlue = new THREE.Color('#62C7FF');
+  const electricBlue = new THREE.Color('#C5794B');
+  const cosmicPurple = new THREE.Color('#5D3827');
+  const iceBlue = new THREE.Color('#EDE3DA');
 
   let seed = 12345;
   const rand = () => {
@@ -458,11 +458,11 @@ const CosmicFireVortex: React.FC<{ progress: number }> = ({ progress }) => {
       {/* Energy Rings expanding */}
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <ringGeometry args={[1.5, 1.8, 32]} />
-        <meshBasicMaterial color="#287BFF" transparent opacity={0.6} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#C5794B" transparent opacity={0.6} side={THREE.DoubleSide} />
       </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]}>
         <ringGeometry args={[2.5, 2.7, 32]} />
-        <meshBasicMaterial color="#8B5CF6" transparent opacity={0.45} side={THREE.DoubleSide} />
+        <meshBasicMaterial color="#5D3827" transparent opacity={0.45} side={THREE.DoubleSide} />
       </mesh>
     </group>
   );
@@ -531,8 +531,8 @@ export const SportsCinematicScene: React.FC<SportsCinematicSceneProps> = ({
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         dpr={[1, Math.min(typeof window !== 'undefined' ? window.devicePixelRatio : 1, 2)]}
       >
-        <color attach="background" args={['#080B18']} />
-        <fog attach="fog" args={['#080B18', 6, 32]} />
+        <color attach="background" args={['#121110']} />
+        <fog attach="fog" args={['#121110', 6, 32]} />
 
         {/* Dynamic Camera Rig */}
         <CinematicCameraRig
@@ -543,8 +543,8 @@ export const SportsCinematicScene: React.FC<SportsCinematicSceneProps> = ({
         {/* Cinematic Arena Lighting */}
         <ambientLight intensity={0.45} />
         <directionalLight position={[0, 10, 5]} intensity={1.5} color="#FFFFFF" />
-        <directionalLight position={[-6, 4, -4]} intensity={1.0} color="#287BFF" />
-        <directionalLight position={[6, 4, 4]} intensity={0.9} color="#8B5CF6" />
+        <directionalLight position={[-6, 4, -4]} intensity={1.0} color="#C5794B" />
+        <directionalLight position={[6, 4, 4]} intensity={0.9} color="#5D3827" />
 
         {/* Active Scene Content */}
         {currentScene === 'football' && (

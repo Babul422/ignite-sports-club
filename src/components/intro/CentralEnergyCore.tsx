@@ -38,12 +38,12 @@ export const CentralEnergyCore: React.FC<CentralEnergyCoreProps> = ({
     <group position={[0, 0, 0]}>
       {active && (
         <>
-          {/* Outer Rotating Cosmic Geodesic Plasma Cage (Electric Blue #287BFF) */}
+          {/* Outer Rotating Cosmic Geodesic Plasma Cage (Electric Blue #C5794B) */}
           <mesh ref={outerCageRef}>
             <icosahedronGeometry args={[0.75, 2]} />
             <meshStandardMaterial
-              color="#287BFF"
-              emissive="#287BFF"
+              color="#C5794B"
+              emissive="#C5794B"
               emissiveIntensity={3.8 * intensity}
               wireframe
               transparent
@@ -51,18 +51,18 @@ export const CentralEnergyCore: React.FC<CentralEnergyCoreProps> = ({
             />
           </mesh>
 
-          {/* Inner High-Density Plasma Core (Cosmic Purple #8B5CF6) */}
+          {/* Inner High-Density Plasma Core (Cosmic Purple #5D3827) */}
           <mesh ref={innerCoreRef}>
             <octahedronGeometry args={[0.42, 1]} />
             <meshBasicMaterial
-              color="#8B5CF6"
+              color="#5D3827"
               wireframe
               transparent
               opacity={0.92}
             />
           </mesh>
 
-          {/* Super-Brilliant White/Ice Nucleus (#62C7FF / #FFFFFF) */}
+          {/* Super-Brilliant White/Ice Nucleus (#EDE3DA / #FFFFFF) */}
           <mesh>
             <sphereGeometry args={[0.3, 32, 32]} />
             <meshBasicMaterial
@@ -74,13 +74,13 @@ export const CentralEnergyCore: React.FC<CentralEnergyCoreProps> = ({
 
           {/* Dynamic Point Light Illuminating Midnight Arena */}
           <pointLight
-            color="#287BFF"
+            color="#C5794B"
             intensity={20 * intensity}
             distance={34}
             decay={2}
           />
           <pointLight
-            color="#8B5CF6"
+            color="#5D3827"
             intensity={10 * intensity}
             distance={20}
             decay={2}
@@ -98,7 +98,7 @@ export const CentralEnergyCore: React.FC<CentralEnergyCoreProps> = ({
           >
             <ringGeometry args={[0.96, 1.05, 64]} />
             <meshBasicMaterial
-              color="#287BFF"
+              color="#C5794B"
               transparent
               opacity={Math.max(0, 1 - shockwaveScale / 15)}
               side={THREE.DoubleSide}
@@ -113,7 +113,7 @@ export const CentralEnergyCore: React.FC<CentralEnergyCoreProps> = ({
           >
             <ringGeometry args={[0.95, 1.02, 64]} />
             <meshBasicMaterial
-              color="#8B5CF6"
+              color="#5D3827"
               transparent
               opacity={Math.max(0, 0.85 - shockwaveScale / 12)}
               side={THREE.DoubleSide}

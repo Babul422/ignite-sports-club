@@ -38,7 +38,7 @@ export const FootballModel: React.FC<FootballProps> = ({
           metalness={0.12}
           clearcoat={0.4}
           clearcoatRoughness={0.15}
-          emissive={new THREE.Color('#287BFF')}
+          emissive={new THREE.Color('#C5794B')}
           emissiveIntensity={0.15 * glowIntensity}
         />
       </mesh>

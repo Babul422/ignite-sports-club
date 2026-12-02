@@ -9,7 +9,7 @@
   align-items: center;
   justify-content: center;
   pointer-events: none;
-  background: radial-gradient(circle at center, rgba(16, 27, 61, 0.4) 0%, rgba(8, 11, 24, 0.95) 100%);
+  background: radial-gradient(circle at center, rgba(31, 24, 21, 0.4) 0%, rgba(18, 17, 16, 0.95) 100%);
   animation: fireFadeIn 0.6s ease-out forwards;
 }
 
@@ -60,7 +60,7 @@
   width: 380px;
   height: 380px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(98, 199, 255, 0.35) 0%, rgba(40, 123, 255, 0.25) 40%, rgba(139, 92, 246, 0.15) 70%, transparent 100%);
+  background: radial-gradient(circle, rgba(237, 227, 218, 0.35) 0%, rgba(197, 121, 75, 0.25) 40%, rgba(93, 56, 39, 0.15) 70%, transparent 100%);
   filter: blur(35px);
   pointer-events: none;
   animation: auraPulse 3s ease-in-out infinite alternate;
@@ -87,8 +87,8 @@
   object-fit: contain;
   border-radius: 14px;
   box-shadow:
-    0 0 35px rgba(40, 123, 255, 0.8),
-    0 0 70px rgba(139, 92, 246, 0.5);
+    0 0 35px rgba(197, 121, 75, 0.8),
+    0 0 70px rgba(93, 56, 39, 0.5);
   animation: logoFloat 4s ease-in-out infinite alternate;
 }
 
@@ -108,14 +108,14 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(16, 27, 61, 0.8);
-  border: 1px solid rgba(40, 123, 255, 0.4);
+  background: rgba(31, 24, 21, 0.8);
+  border: 1px solid rgba(197, 121, 75, 0.4);
   padding: 4px 16px;
   border-radius: 999px;
   font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.2em;
-  color: #62C7FF;
+  color: #EDE3DA;
   margin-bottom: 12px;
 }
 
@@ -123,8 +123,8 @@
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #287BFF;
-  box-shadow: 0 0 8px #287BFF;
+  background: #C5794B;
+  box-shadow: 0 0 8px #C5794B;
 }
 
 .fire-brand-title {
@@ -133,7 +133,7 @@
   letter-spacing: 0.16em;
   color: #FFFFFF;
   margin: 0 0 8px 0;
-  text-shadow: 0 0 25px rgba(40, 123, 255, 0.8), 0 0 50px rgba(139, 92, 246, 0.5);
+  text-shadow: 0 0 25px rgba(197, 121, 75, 0.8), 0 0 50px rgba(93, 56, 39, 0.5);
 }
 
 .fire-brand-tagline {

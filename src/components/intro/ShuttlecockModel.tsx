@@ -74,8 +74,8 @@ export const ShuttlecockModel: React.FC<ShuttlecockProps> = ({
         <mesh position={[0, -0.05, 0]}>
           <cylinderGeometry args={[0.442, 0.442, 0.08, 32]} />
           <meshStandardMaterial
-            color="#287BFF"
-            emissive={new THREE.Color('#287BFF')}
+            color="#C5794B"
+            emissive={new THREE.Color('#C5794B')}
             emissiveIntensity={0.4 * glowIntensity}
             roughness={0.25}
           />
@@ -114,13 +114,13 @@ export const ShuttlecockModel: React.FC<ShuttlecockProps> = ({
         {/* Lower Thread Binding Ring */}
         <mesh position={[0, 0.58, 0]}>
           <torusGeometry args={[0.62, 0.016, 12, 36]} />
-          <meshBasicMaterial color="#62C7FF" />
+          <meshBasicMaterial color="#EDE3DA" />
         </mesh>
 
         {/* Upper Thread Binding Ring */}
         <mesh position={[0, 1.15, 0]}>
           <torusGeometry args={[0.88, 0.018, 12, 36]} />
-          <meshBasicMaterial color="#8B5CF6" />
+          <meshBasicMaterial color="#5D3827" />
         </mesh>
       </group>
     </group>

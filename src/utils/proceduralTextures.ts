@@ -38,7 +38,7 @@ for (let i = 0; i < 12; i++) {
 
 // 1. PROCEDURAL IGNITE FOOTBALL TEXTURE
 // Inspired directly by the IGNITE logo's cosmic blue & purple flaming crystalline soccer ball:
-// Deep midnight/navy pentagons with vibrant electric-blue (#287BFF) and ice-blue (#62C7FF) seam glow,
+// Deep midnight/navy pentagons with vibrant electric-blue (#C5794B) and ice-blue (#EDE3DA) seam glow,
 // and metallic pearl-silver/ice-tinted hexagons with debossed stitching.
 export function createFootballTexture(): THREE.CanvasTexture {
   const width = 1024;
@@ -98,7 +98,7 @@ export function createFootballTexture(): THREE.CanvasTexture {
         g = Math.floor(22 + grad * 16);
         b = Math.floor(52 + grad * 34);
       } else if (maxPentDot >= PENTAGON_SEAM_OUTER) {
-        // Electric Blue (#287BFF) / Ice Blue (#62C7FF) glowing seam trim
+        // Electric Blue (#C5794B) / Ice Blue (#EDE3DA) glowing seam trim
         const edgeT = (maxPentDot - PENTAGON_SEAM_OUTER) / (PENTAGON_THRESHOLD - PENTAGON_SEAM_OUTER);
         if (edgeT > 0.35 && edgeT < 0.85) {
           r = 40;
@@ -150,14 +150,14 @@ export function createFootballTexture(): THREE.CanvasTexture {
 
   // Official IGNITE club logo insignia stamp
   ctx.save();
-  ctx.fillStyle = '#287BFF';
-  ctx.shadowColor = '#62C7FF';
+  ctx.fillStyle = '#C5794B';
+  ctx.shadowColor = '#EDE3DA';
   ctx.shadowBlur = 6;
   ctx.font = 'bold 24px "Chakra Petch", sans-serif';
   ctx.textAlign = 'center';
   ctx.letterSpacing = '3px';
   ctx.fillText('IGNITE', width * 0.5, height * 0.48);
-  ctx.fillStyle = '#8B5CF6';
+  ctx.fillStyle = '#5D3827';
   ctx.font = '700 12px "Outfit", sans-serif';
   ctx.fillText('EST. 2026 • MATCH BALL', width * 0.5, height * 0.53);
   ctx.restore();
@@ -242,8 +242,8 @@ export function createBasketballTexture(): THREE.CanvasTexture {
 
   // Debossed gold/ice-blue lettering
   ctx.save();
-  ctx.fillStyle = '#62C7FF';
-  ctx.shadowColor = '#287BFF';
+  ctx.fillStyle = '#EDE3DA';
+  ctx.shadowColor = '#C5794B';
   ctx.shadowBlur = 4;
   ctx.font = 'bold 22px "Chakra Petch", sans-serif';
   ctx.textAlign = 'center';

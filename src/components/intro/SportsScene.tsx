@@ -32,9 +32,9 @@ interface SportsSceneProps {
 function createSeededParticles(count: number) {
   const pos = new Float32Array(count * 3);
   const col = new Float32Array(count * 3);
-  const electricBlue = new THREE.Color('#287BFF');
-  const cosmicPurple = new THREE.Color('#8B5CF6');
-  const iceBlue = new THREE.Color('#62C7FF');
+  const electricBlue = new THREE.Color('#C5794B');
+  const cosmicPurple = new THREE.Color('#5D3827');
+  const iceBlue = new THREE.Color('#EDE3DA');
   const white = new THREE.Color('#FFFFFF');
 
   let seed = 42;
@@ -103,14 +103,14 @@ const StadiumArenaGrid: React.FC = () => {
     <group position={[0, -4.5, 0]}>
       {/* Primary Electric Blue Grid */}
       <gridHelper
-        args={[80, 40, '#287BFF', '#101B3D']}
+        args={[80, 40, '#C5794B', '#1F1815']}
         position={[0, 0, 0]}
       />
       {/* Dark midnight reflective floor backing */}
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.05, 0]}>
         <planeGeometry args={[120, 120]} />
         <meshStandardMaterial
-          color="#080B18"
+          color="#121110"
           roughness={0.7}
           metalness={0.85}
         />
@@ -168,7 +168,7 @@ const ConvergenceBeams: React.FC<{ sportsState: SportsPositionsState }> = ({ spo
   return (
     <lineSegments geometry={lineGeo}>
       <lineBasicMaterial
-        color="#287BFF"
+        color="#C5794B"
         transparent
         opacity={Math.min(0.7, sportsState.coreIntensity * 0.45)}
         blending={THREE.AdditiveBlending}
@@ -202,7 +202,7 @@ const ArenaSpotlights: React.FC = () => {
         angle={0.44}
         penumbra={0.7}
         intensity={22}
-        color="#287BFF"
+        color="#C5794B"
         distance={50}
       />
       <spotLight
@@ -211,7 +211,7 @@ const ArenaSpotlights: React.FC = () => {
         angle={0.44}
         penumbra={0.7}
         intensity={20}
-        color="#8B5CF6"
+        color="#5D3827"
         distance={50}
       />
     </>
@@ -242,8 +242,8 @@ export const SportsScene: React.FC<SportsSceneProps> = ({
         gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
         dpr={[1, Math.min(typeof window !== 'undefined' ? window.devicePixelRatio : 1, 2)]}
       >
-        <color attach="background" args={['#080B18']} />
-        <fog attach="fog" args={['#080B18', 8, 38]} />
+        <color attach="background" args={['#121110']} />
+        <fog attach="fog" args={['#121110', 8, 38]} />
 
         {/* Dynamic Camera Rig */}
         <CameraRig
@@ -254,8 +254,8 @@ export const SportsScene: React.FC<SportsSceneProps> = ({
         {/* Cinematic Arena Lighting */}
         <ambientLight intensity={0.5} />
         <directionalLight position={[0, 12, 6]} intensity={1.4} color="#ffffff" />
-        <directionalLight position={[-8, -4, -6]} intensity={0.9} color="#287BFF" />
-        <directionalLight position={[8, 6, 2]} intensity={0.8} color="#8B5CF6" />
+        <directionalLight position={[-8, -4, -6]} intensity={0.9} color="#C5794B" />
+        <directionalLight position={[8, 6, 2]} intensity={0.8} color="#5D3827" />
 
         {/* Stadium Arena Atmosphere */}
         <ArenaSpotlights />
