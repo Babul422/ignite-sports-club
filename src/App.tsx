@@ -2,6 +2,8 @@ import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CinematicLanding } from './components/intro/CinematicLanding';
+import { AdminPanelPage } from './components/AdminPanelPage';
+import igniteLogo from './assets/ignite-logo.jpg';
 import {
   Trophy,
   Users,
@@ -194,6 +196,12 @@ const GALLERY_ITEMS = [
 
 export const App: React.FC = () => {
   const rootRef = useRef<HTMLElement>(null);
+  const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() => {
+    return (
+      typeof window !== 'undefined' &&
+      (window.location.pathname === '/admin' || window.location.hash === '#/admin')
+    );
+  });
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
@@ -502,6 +510,21 @@ export const App: React.FC = () => {
       setFormSubmitted(true);
     }
   };
+
+  if (isAdminRoute) {
+    return (
+      <div className="ig-app">
+        <AdminPanelPage
+          onBackHome={() => {
+            if (typeof window !== 'undefined' && window.location.hash === '#/admin') {
+              window.location.hash = '';
+            }
+            setIsAdminRoute(false);
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <main ref={rootRef} className="sports-app-root single-page-experience">
@@ -937,7 +960,7 @@ export const App: React.FC = () => {
           <div className="footer-brand">
             <div className="brand-crest-icon">
               <img
-                src="/ignite-logo.jpg"
+                src={igniteLogo}
                 alt="IGNITE SPORTS CLUB Logo"
                 className="brand-crest-logo-img"
               />
