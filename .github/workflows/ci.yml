@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   verify:
-    name: Lint, Typecheck & Production Build
+    name: Lint, Tests, Typecheck & Production Build
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Repository
@@ -22,7 +22,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 24
           cache: 'npm'
 
       - name: Install Dependencies
@@ -33,3 +33,6 @@ jobs:
 
       - name: Type Check & Production Build
         run: npm run build
+
+      - name: Unit and Component Tests
+        run: npm test

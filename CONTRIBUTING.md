@@ -36,6 +36,8 @@ git checkout -b feat/your-feature-name
 
 ## 3. Local Development Workflow
 
+Use Node.js 24, matching CI and the test tooling.
+
 1. **Install Dependencies**:
    ```bash
    npm install
@@ -57,6 +59,9 @@ git checkout -b feat/your-feature-name
    ```bash
    # Linting check
    npm run lint
+
+   # Unit and component tests (no credentials needed)
+   npm test
 
    # Type checking and production build test
    npm run build

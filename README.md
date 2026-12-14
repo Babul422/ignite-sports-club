@@ -117,7 +117,7 @@ sportsclubwebite/
 
 ### Prerequisites
 
-- [Node.js](https://nodejs.org/) v18.0.0 or higher
+- [Node.js](https://nodejs.org/) v24 (the version used in CI)
 - [npm](https://www.npmjs.com/) v9.0.0 or higher (or pnpm/yarn)
 
 ### Installation
@@ -154,8 +154,12 @@ Run these commands locally before submitting any Pull Request:
 | :--- | :--- |
 | `npm run dev` | Starts Vite dev server with Hot Module Replacement |
 | `npm run lint` | Runs Oxlint linter across all TypeScript & TSX files |
+| `npm test` | Runs the Vitest unit and React Testing Library component checks once |
+| `npm run test:watch` | Reruns tests while developing |
 | `npm run build` | Runs TypeScript compiler (`tsc -b`) and Vite production bundle |
 | `npm run preview` | Locally serves the production build from `dist/` |
+
+Tests cover saved mute preferences and master gain changes, the current inline join form's required fields and email validation, and procedural texture output. They run in jsdom with no Supabase connection, real audio playback, video or GPU. Canvas draw calls are recorded; these checks do not replace a visual review in a browser.
 
 ---
 
