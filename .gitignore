@@ -39,4 +39,5 @@ lerna-debug.log*
 
 # Temporary & test artifacts
 coverage
+.vitest/
 .system_generated
