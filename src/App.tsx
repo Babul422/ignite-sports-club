@@ -217,256 +217,20 @@ export const App: React.FC = () => {
 
     const mm = gsap.matchMedia();
 
-    const animateHeaderIn = (tl: gsap.core.Timeline, section: Element, at = 0) => {
-      const kicker = section.querySelector('.section-kicker');
-      const title = section.querySelector('.section-title');
-      const subtitle = section.querySelector('.section-subtitle');
-      if (kicker) tl.from(kicker, { opacity: 0, x: -20, duration: 0.25, ease: 'power3.out' }, at);
-      if (title) {
-        tl.from(
-          title,
-          { opacity: 0, y: 26, clipPath: 'inset(0 0 100% 0)', duration: 0.32, ease: 'power3.out' },
-          at + 0.04
-        );
-      }
-      if (subtitle) {
-        tl.from(subtitle, { opacity: 0, y: 16, duration: 0.25, ease: 'power3.out' }, at + 0.1);
-      }
-    };
-
-    // DESKTOP: Pinned Scroll-Driven Storytelling (Scenes 03 - 09 -> natural Footer)
-    mm.add('(min-width: 821px) and (prefers-reduced-motion: no-preference)', () => {
-      // SCENE 03 — SPORTS DISCIPLINES
-      const disciplines = rootRef.current?.querySelector('#disciplines');
-      if (disciplines) {
-        const cards = gsap.utils.toArray<HTMLElement>('.discipline-showcase-card', disciplines);
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: disciplines, start: 'top top', end: '+=155%', pin: true, scrub: 0.8 },
-        });
-        animateHeaderIn(tl, disciplines, 0);
-        cards.forEach((card, i) => {
-          tl.from(
-            card,
-            { opacity: 0, y: 60, rotateX: 8, scale: 0.94, duration: 0.32, ease: 'power3.out' },
-            0.18 + i * 0.14
-          );
-        });
-        tl.to(
-          [disciplines.querySelector('.section-header'), ...cards],
-          { opacity: 0, y: -36, scale: 0.96, duration: 0.22, ease: 'power2.in' },
-          0.86
-        );
-      }
-
-      // SCENE 04 — SPORTS FACILITIES
-      const facilities = rootRef.current?.querySelector('#facilities');
-      if (facilities) {
-        const cards = gsap.utils.toArray<HTMLElement>('.facility-card', facilities);
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: facilities, start: 'top top', end: '+=145%', pin: true, scrub: 0.8 },
-        });
-        animateHeaderIn(tl, facilities, 0);
-        cards.forEach((card, i) => {
-          const xOffset = i % 2 === 0 ? -28 : 28;
-          tl.from(
-            card,
-            { opacity: 0, x: xOffset, y: 36, scale: 0.95, duration: 0.3, ease: 'power3.out' },
-            0.18 + i * 0.14
-          );
-        });
-        tl.to(
-          [facilities.querySelector('.section-header'), ...cards],
-          { opacity: 0, scale: 0.95, y: -30, duration: 0.22, ease: 'power2.in' },
-          0.86
-        );
-      }
-
-      // SCENE 05 — EVENTS AND COMPETITIONS (Featured Event + Sequential Cards)
-      const events = rootRef.current?.querySelector('#events');
-      if (events) {
-        const cards = gsap.utils.toArray<HTMLElement>('.event-card', events);
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: events, start: 'top top', end: '+=150%', pin: true, scrub: 0.8 },
-        });
-        animateHeaderIn(tl, events, 0);
-        if (cards[0]) {
-          tl.from(
-            cards[0],
-            { opacity: 0, y: 48, scale: 0.93, duration: 0.32, ease: 'power3.out' },
-            0.18
-          );
-        }
-        cards.slice(1).forEach((card, i) => {
-          tl.from(
-            card,
-            { opacity: 0, y: 44, scale: 0.96, duration: 0.28, ease: 'power3.out' },
-            0.34 + i * 0.14
-          );
-        });
-        tl.to(
-          [events.querySelector('.section-header'), ...cards],
-          { opacity: 0, y: -32, duration: 0.22, ease: 'power2.in' },
-          0.86
-        );
-      }
-
-      // SCENE 06 — COMMUNITY
-      const community = rootRef.current?.querySelector('#community');
-      if (community) {
-        const cards = gsap.utils.toArray<HTMLElement>('.community-card', community);
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: community, start: 'top top', end: '+=140%', pin: true, scrub: 0.8 },
-        });
-        animateHeaderIn(tl, community, 0);
-        cards.forEach((card, i) => {
-          const metric = card.querySelector('.community-metric');
-          const startAt = 0.18 + i * 0.14;
-          tl.from(card, { opacity: 0, y: 46, scale: 0.95, duration: 0.3, ease: 'power3.out' }, startAt);
-          if (metric) {
-            tl.from(metric, { opacity: 0, x: 14, duration: 0.2, ease: 'power2.out' }, startAt + 0.12);
-          }
-        });
-        tl.to(
-          [community.querySelector('.section-header'), ...cards],
-          { opacity: 0, y: -32, scale: 0.96, duration: 0.22, ease: 'power2.in' },
-          0.86
-        );
-      }
-
-      // SCENE 07 — LEADERSHIP AND TEAM (Organisational Hierarchy)
-      const leadership = rootRef.current?.querySelector('#leadership');
-      if (leadership) {
-        const topTier = leadership.querySelectorAll('.org-tier-top .leader-card');
-        const connectors = leadership.querySelectorAll('.org-connector');
-        const midTier = leadership.querySelectorAll('.org-tier-mid .leader-card');
-        const headsTier = leadership.querySelectorAll('.org-tier-heads .leader-card');
-        const org = leadership.querySelector('.org-hierarchy');
-
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: leadership, start: 'top top', end: '+=165%', pin: true, scrub: 0.8 },
-        });
-        animateHeaderIn(tl, leadership, 0);
-        if (topTier.length) {
-          tl.from(topTier, { opacity: 0, y: 36, scale: 0.92, duration: 0.24, ease: 'power3.out' }, 0.16);
-        }
-        if (connectors[0]) {
-          tl.from(connectors[0], { scaleY: 0, transformOrigin: 'top center', duration: 0.14 }, 0.32);
-        }
-        if (midTier.length) {
-          tl.from(
-            midTier,
-            { opacity: 0, y: 32, scale: 0.95, duration: 0.24, stagger: 0.1, ease: 'power3.out' },
-            0.38
-          );
-        }
-        if (connectors[1]) {
-          tl.from(connectors[1], { scaleY: 0, transformOrigin: 'top center', duration: 0.14 }, 0.56);
-        }
-        if (headsTier.length) {
-          tl.from(
-            headsTier,
-            { opacity: 0, y: 32, scale: 0.95, duration: 0.24, stagger: 0.1, ease: 'power3.out' },
-            0.62
-          );
-        }
-        if (org) {
-          tl.to(
-            [leadership.querySelector('.section-header'), org],
-            { opacity: 0, y: -32, scale: 0.96, duration: 0.2, ease: 'power2.in' },
-            0.88
-          );
-        }
-      }
-
-      // SCENE 08 — GALLERY (Staggered Image Masks + Captions)
-      const gallery = rootRef.current?.querySelector('#gallery');
-      if (gallery) {
-        const cards = gsap.utils.toArray<HTMLElement>('.gallery-card', gallery);
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: gallery, start: 'top top', end: '+=160%', pin: true, scrub: 0.8 },
-        });
-        animateHeaderIn(tl, gallery, 0);
-        cards.forEach((card, i) => {
-          const media = card.querySelector('.gallery-media');
-          const caption = card.querySelector('.gallery-caption');
-          const startAt = 0.16 + i * 0.1;
-
-          tl.from(card, { opacity: 0, y: 34, duration: 0.24, ease: 'power3.out' }, startAt);
-          if (media) {
-            tl.from(
-              media,
-              { clipPath: 'inset(100% 0 0 0)', scale: 1.12, duration: 0.3, ease: 'power3.out' },
-              startAt + 0.02
-            );
-          }
-          if (caption) {
-            tl.from(caption, { opacity: 0, y: 12, duration: 0.18, ease: 'power2.out' }, startAt + 0.14);
-          }
-        });
-        tl.to(
-          [gallery.querySelector('.section-header'), ...cards],
-          { opacity: 0, y: -30, scale: 0.96, duration: 0.2, ease: 'power2.in' },
-          0.88
-        );
-      }
-
-      // WEEKLY SCHEDULE
-      const schedule = rootRef.current?.querySelector('#schedule');
-      if (schedule) {
-        const wrap = schedule.querySelector('.schedule-table-wrap');
-        const rows = schedule.querySelectorAll('tbody tr');
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: schedule, start: 'top top', end: '+=120%', pin: true, scrub: 0.8 },
-        });
-        animateHeaderIn(tl, schedule, 0);
-        if (wrap) {
-          tl.from(wrap, { opacity: 0, y: 32, duration: 0.26, ease: 'power3.out' }, 0.18);
-        }
-        if (rows.length) {
-          tl.from(
-            rows,
-            { opacity: 0, y: 18, duration: 0.22, stagger: 0.09, ease: 'power2.out' },
-            0.3
-          );
-        }
-        tl.to(
-          [schedule.querySelector('.section-header'), wrap],
-          { opacity: 0, y: -28, duration: 0.2, ease: 'power2.in' },
-          0.86
-        );
-      }
-
-      // SCENE 09 — JOIN IGNITE (Releases cleanly into SCENE 10 — FOOTER)
-      const join = rootRef.current?.querySelector('#join');
-      if (join) {
-        const joinCard = join.querySelector('.inline-join-card');
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: join, start: 'top top', end: '+=105%', pin: true, scrub: 0.8 },
-        });
-        animateHeaderIn(tl, join, 0);
-        if (joinCard) {
-          tl.from(
-            joinCard,
-            { opacity: 0, y: 42, scale: 0.96, duration: 0.38, ease: 'power3.out' },
-            0.22
-          );
-        }
-      }
-    }, rootRef);
-
-    // MOBILE: Lighter unpinned staggered reveals
-    mm.add('(max-width: 820px) and (prefers-reduced-motion: no-preference)', () => {
+    // Natural unpinned scroll reveals (preserves natural reverse scrolling, no scroll trapping)
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
       gsap.utils.toArray<HTMLElement>('.section-header').forEach((header) => {
         gsap.from(header, {
           opacity: 0,
           y: 22,
           duration: 0.55,
           ease: 'power3.out',
-          scrollTrigger: { trigger: header, start: 'top 85%', once: true },
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: header, start: 'top 86%', once: true },
         });
       });
 
-      const mobileGroups = [
+      const cardGroups = [
         { container: '.disciplines-static-grid', item: '.discipline-showcase-card' },
         { container: '.facilities-grid', item: '.facility-card' },
         { container: '.events-grid', item: '.event-card' },
@@ -475,18 +239,31 @@ export const App: React.FC = () => {
         { container: '.gallery-grid', item: '.gallery-card' },
       ];
 
-      mobileGroups.forEach(({ container, item }) => {
+      cardGroups.forEach(({ container, item }) => {
         const items = gsap.utils.toArray<HTMLElement>(`${container} ${item}`);
         if (!items.length) return;
         gsap.from(items, {
           opacity: 0,
           y: 24,
           duration: 0.55,
-          stagger: 0.1,
+          stagger: 0.08,
           ease: 'power3.out',
-          scrollTrigger: { trigger: container, start: 'top 84%', once: true },
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: container, start: 'top 86%', once: true },
         });
       });
+
+      const scheduleWrap = rootRef.current?.querySelector('.schedule-table-wrap');
+      if (scheduleWrap) {
+        gsap.from(scheduleWrap, {
+          opacity: 0,
+          y: 22,
+          duration: 0.55,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: scheduleWrap, start: 'top 86%', once: true },
+        });
+      }
 
       const joinCard = rootRef.current?.querySelector('.inline-join-card');
       if (joinCard) {
@@ -495,7 +272,8 @@ export const App: React.FC = () => {
           y: 24,
           duration: 0.6,
           ease: 'power3.out',
-          scrollTrigger: { trigger: joinCard, start: 'top 85%', once: true },
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: joinCard, start: 'top 86%', once: true },
         });
       }
     });

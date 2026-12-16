@@ -259,7 +259,7 @@ export const CinematicLanding: React.FC = () => {
       });
     };
 
-    // Desktop Pinned Storytelling (Scenes 01 & 02)
+    // Desktop: Keep approved Hero scrub; use natural unpinned reveal for Scene 02 (About)
     mm.add('(min-width: 821px) and (prefers-reduced-motion: no-preference)', () => {
       setupHeroScrub(true);
 
@@ -267,68 +267,45 @@ export const CinematicLanding: React.FC = () => {
       const aboutKicker = about.querySelector<HTMLElement>('.section-kicker');
       const aboutTitle = about.querySelector<HTMLElement>('.about-title');
       const aboutBody = about.querySelector<HTMLElement>('.about-body');
-      const aboutCopy = about.querySelector<HTMLElement>('.about-copy');
-      const aboutCardsGrid = about.querySelector<HTMLElement>('.about-cards-grid');
       const aboutCards = gsap.utils.toArray<HTMLElement>('.about-art-card', about);
 
-      const tl = gsap.timeline({
-        scrollTrigger: {
-          trigger: about,
-          start: 'top top',
-          end: '+=135%',
-          pin: true,
-          scrub: 0.8,
-        },
-      });
-
       if (aboutPlate) {
-        tl.fromTo(
+        gsap.fromTo(
           aboutPlate,
-          { scale: 1.14, yPercent: -4, opacity: 0.35 },
-          { scale: 1.0, yPercent: 4, opacity: 0.72, duration: 0.85, ease: 'power2.out' },
-          0
+          { scale: 1.08, opacity: 0.45 },
+          {
+            scale: 1.0,
+            opacity: 0.68,
+            duration: 0.9,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: about, start: 'top 85%', once: true },
+          }
         );
       }
 
-      if (aboutKicker) {
-        tl.from(aboutKicker, { opacity: 0, x: -24, duration: 0.25, ease: 'power3.out' }, 0.04);
-      }
-      if (aboutTitle) {
-        tl.from(
-          aboutTitle,
-          { opacity: 0, y: 34, clipPath: 'inset(0 0 100% 0)', duration: 0.35, ease: 'power3.out' },
-          0.08
-        );
-      }
-      if (aboutBody) {
-        tl.from(aboutBody, { opacity: 0, y: 24, duration: 0.3, ease: 'power3.out' }, 0.16);
+      const copyTargets = [aboutKicker, aboutTitle, aboutBody].filter(Boolean) as HTMLElement[];
+      if (copyTargets.length) {
+        gsap.from(copyTargets, {
+          opacity: 0,
+          y: 24,
+          duration: 0.65,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: about, start: 'top 80%', once: true },
+        });
       }
 
-      aboutCards.forEach((card, i) => {
-        const img = card.querySelector('.about-card-img');
-        const caption = card.querySelector('.about-card-caption');
-        const startAt = 0.22 + i * 0.14;
-
-        tl.from(card, { opacity: 0, y: 40, duration: 0.3, ease: 'power3.out' }, startAt);
-        if (img) {
-          tl.from(
-            img,
-            { clipPath: 'inset(100% 0 0 0)', scale: 1.1, duration: 0.38, ease: 'power3.out' },
-            startAt + 0.03
-          );
-        }
-        if (caption) {
-          tl.from(caption, { opacity: 0, y: 14, duration: 0.22, ease: 'power2.out' }, startAt + 0.18);
-        }
-      });
-
-      // Exit Scene 02 smoothly at end of pin
-      if (aboutCopy && aboutCardsGrid) {
-        tl.to(
-          [aboutCopy, aboutCardsGrid],
-          { opacity: 0, y: -32, scale: 0.96, duration: 0.22, ease: 'power2.in' },
-          0.84
-        );
+      if (aboutCards.length) {
+        gsap.from(aboutCards, {
+          opacity: 0,
+          y: 28,
+          duration: 0.65,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.about-cards-grid', start: 'top 84%', once: true },
+        });
       }
     });
 
