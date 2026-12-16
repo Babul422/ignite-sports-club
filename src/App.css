@@ -1195,22 +1195,148 @@ html {
   color: var(--light);
 }
 
-/* 03 — NON-CLICKABLE DISCIPLINE SHOWCASE CARDS */
-.disciplines-static-grid {
+/* 03 — INTERACTIVE 3D DISCIPLINES SPLIT STAGE */
+.disciplines-split-stage {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(320px, 1.05fr) minmax(320px, 1.25fr);
+  gap: 24px;
   align-items: stretch;
 }
 
-.discipline-showcase-card {
-  cursor: default;
-  text-align: left;
-  height: 100%;
+.disciplines-stage-panel {
+  position: relative;
+  min-height: 440px;
+  background:
+    radial-gradient(circle at 50% 58%, rgba(197, 121, 75, 0.16) 0%, rgba(31, 24, 21, 0.65) 52%, rgba(18, 17, 16, 0.96) 100%);
+  border: 1px solid rgba(197, 121, 75, 0.3);
+  border-radius: 4px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-.discipline-showcase-card:hover {
-  transform: translateY(-3px);
+.discipline-3d-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  flex: 1;
+}
+
+.discipline-canvas-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 0.25s ease;
+}
+
+.discipline-stage-2d-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+}
+
+.discipline-stage-hud {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.stage-hud-sport {
+  font-family: var(--font-athletic);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--light);
+  background: rgba(18, 17, 16, 0.78);
+  border: 1px solid rgba(237, 227, 218, 0.16);
+  padding: 5px 12px;
+}
+
+.stage-hud-hint {
+  font-family: var(--font-athletic);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  color: var(--soft);
+  text-transform: uppercase;
+}
+
+.discipline-stage-fallback {
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  padding: 32px;
+  position: relative;
+}
+
+.stage-fallback-ring {
+  width: 160px;
+  height: 160px;
+  border-radius: 50%;
+  border: 1px solid rgba(197, 121, 75, 0.45);
+  box-shadow: 0 0 42px rgba(197, 121, 75, 0.2), inset 0 0 24px rgba(197, 121, 75, 0.12);
+  margin-bottom: 10px;
+}
+
+.stage-fallback-kicker {
+  font-family: var(--font-athletic);
+  font-size: 0.74rem;
+  letter-spacing: 0.18em;
+  color: var(--soft);
+}
+
+.stage-fallback-title {
+  font-family: var(--font-athletic);
+  font-size: 1.75rem;
+  letter-spacing: 0.08em;
+  color: var(--light);
+}
+
+.stage-fallback-sub {
+  font-size: 0.78rem;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
+}
+
+.disciplines-selector-rail {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  align-items: stretch;
+}
+
+.discipline-selector-card {
+  cursor: pointer;
+  text-align: left;
+  height: 100%;
+  min-height: 210px;
+  padding: 20px;
+}
+
+.discipline-selector-card:focus-visible {
+  outline: 2px solid var(--soft);
+  outline-offset: 2px;
+}
+
+@media (min-width: 821px) {
+  .discipline-selector-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    min-height: 170px;
+  }
 }
 
 .disc-specs-list {
@@ -1249,32 +1375,97 @@ html {
   padding: clamp(64px, 7vw, 100px) clamp(18px, 4vw, 32px);
 }
 
-/* 05 — EVENTS & COMPETITIONS */
-.events-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 20px;
-  align-items: stretch;
-}
-
-.event-card {
-  background: var(--bg-card);
-  border: 1px solid rgba(237, 227, 218, 0.14);
-  padding: 26px;
+/* 05 — EVENTS & COMPETITIONS (FORGE FIXTURE LEDGER) */
+.events-ledger {
   display: flex;
   flex-direction: column;
-  gap: 10px;
-  height: 100%;
+  border: 1px solid rgba(237, 227, 218, 0.14);
+  background: var(--bg-card);
 }
 
-.event-top-row {
-  display: flex;
-  justify-content: space-between;
+.event-ledger-row {
+  display: grid;
+  grid-template-columns: minmax(170px, 0.9fr) minmax(260px, 2.2fr) minmax(160px, 0.8fr);
+  gap: 20px 28px;
   align-items: center;
-  gap: 12px;
-  font-size: 0.78rem;
+  padding: 24px 28px;
+  border-bottom: 1px solid rgba(237, 227, 218, 0.1);
+  transition: background-color 0.22s ease;
+}
+
+.event-ledger-row:last-child {
+  border-bottom: none;
+}
+
+.event-ledger-row:hover {
+  background: rgba(197, 121, 75, 0.08);
+}
+
+.event-ledger-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.8rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
+}
+
+.event-ledger-main {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.event-ledger-venue {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+  justify-content: flex-end;
+}
+
+/* ACHIEVEMENTS LEDGER (CONDITIONAL) */
+.arena-achievements-section {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: clamp(64px, 7vw, 100px) clamp(18px, 4vw, 32px);
+}
+
+.achievements-ledger {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(237, 227, 218, 0.14);
+  background: var(--bg-card);
+}
+
+.achievement-row {
+  display: grid;
+  grid-template-columns: 90px 1.6fr 1fr 1fr;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 24px;
+  border-bottom: 1px solid rgba(237, 227, 218, 0.08);
+}
+
+.achievement-row:last-child {
+  border-bottom: none;
+}
+
+.achievement-year {
+  font-family: var(--font-athletic);
+  color: var(--soft);
+  font-size: 0.85rem;
+}
+
+.achievement-title {
+  color: var(--light);
+  font-size: 0.98rem;
+}
+
+.achievement-sport,
+.achievement-result {
+  color: var(--text-secondary);
+  font-size: 0.88rem;
 }
 
 .event-code {
@@ -1550,11 +1741,29 @@ html {
     grid-template-columns: 1fr;
     gap: 36px;
   }
+  .disciplines-split-stage {
+    grid-template-columns: 1fr;
+  }
+  .disciplines-stage-panel,
+  .discipline-3d-viewport,
+  .discipline-stage-fallback {
+    min-height: 360px;
+  }
   .disciplines-static-grid,
   .facilities-grid,
   .community-grid,
   .gallery-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .event-ledger-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 22px;
+  }
+  .event-ledger-venue {
+    justify-content: flex-start;
+    padding-top: 10px;
+    border-top: 1px solid rgba(237, 227, 218, 0.08);
   }
 }
 
@@ -1566,6 +1775,7 @@ html {
   .arena-disciplines-section,
   .arena-facilities-section,
   .arena-events-section,
+  .arena-achievements-section,
   .arena-community-section,
   .arena-leadership-section,
   .arena-gallery-section,
@@ -1574,14 +1784,21 @@ html {
     padding: 56px 18px;
   }
   .about-cards-grid,
+  .disciplines-selector-rail,
   .disciplines-static-grid,
   .facilities-grid,
   .events-grid,
   .community-grid,
   .org-tier-mid,
   .org-tier-heads,
-  .gallery-grid {
+  .gallery-grid,
+  .achievement-row {
     grid-template-columns: 1fr;
+  }
+  .disciplines-stage-panel,
+  .discipline-3d-viewport,
+  .discipline-stage-fallback {
+    min-height: 300px;
   }
   .org-tier-top,
   .org-tier-mid {

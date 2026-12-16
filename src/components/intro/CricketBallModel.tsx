@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { createCricketSeamTexture } from '../../utils/proceduralTextures';
@@ -19,12 +19,19 @@ export const CricketBallModel: React.FC<CricketBallProps> = ({
   const groupRef = useRef<THREE.Group>(null);
   const seamTexture = useMemo(() => createCricketSeamTexture(), []);
 
+  useEffect(() => {
+    return () => {
+      seamTexture.dispose();
+    };
+  }, [seamTexture]);
+
   useFrame((_, delta) => {
     if (groupRef.current) {
+      const dt = Math.min(delta, 0.1);
       // Authentic seam-aligned gyro spin
-      groupRef.current.rotation.x += delta * 3.6;
-      groupRef.current.rotation.y += delta * 1.8;
-      groupRef.current.rotation.z += delta * 2.6;
+      groupRef.current.rotation.x += dt * 3.6;
+      groupRef.current.rotation.y += dt * 1.8;
+      groupRef.current.rotation.z += dt * 2.6;
     }
   });
 
@@ -40,7 +47,7 @@ export const CricketBallModel: React.FC<CricketBallProps> = ({
             metalness={0.08}
             clearcoat={1.0}
             clearcoatRoughness={0.08}
-            emissive={new THREE.Color('#380006')}
+            emissive="#380006"
             emissiveIntensity={0.25 * glowIntensity}
           />
         </mesh>

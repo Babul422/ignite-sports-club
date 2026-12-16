@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { createFootballTexture } from '../../utils/proceduralTextures';
@@ -19,12 +19,19 @@ export const FootballModel: React.FC<FootballProps> = ({
   const meshRef = useRef<THREE.Mesh>(null);
   const texture = useMemo(() => createFootballTexture(), []);
 
+  useEffect(() => {
+    return () => {
+      texture.dispose();
+    };
+  }, [texture]);
+
   useFrame((_, delta) => {
     if (meshRef.current) {
+      const dt = Math.min(delta, 0.1);
       // Natural athletic forward tumble & spin
-      meshRef.current.rotation.x += delta * 2.4;
-      meshRef.current.rotation.y += delta * 2.8;
-      meshRef.current.rotation.z += delta * 1.1;
+      meshRef.current.rotation.x += dt * 2.4;
+      meshRef.current.rotation.y += dt * 2.8;
+      meshRef.current.rotation.z += dt * 1.1;
     }
   });
 
@@ -38,7 +45,7 @@ export const FootballModel: React.FC<FootballProps> = ({
           metalness={0.12}
           clearcoat={0.4}
           clearcoatRoughness={0.15}
-          emissive={new THREE.Color('#C5794B')}
+          emissive="#C5794B"
           emissiveIntensity={0.15 * glowIntensity}
         />
       </mesh>

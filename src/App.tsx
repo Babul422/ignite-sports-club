@@ -1,9 +1,12 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CinematicLanding } from './components/intro/CinematicLanding';
 import { AdminPanelPage } from './components/AdminPanelPage';
+import type { DisciplineId } from './components/Disciplines3DStage';
 import igniteLogo from './assets/ignite-logo.jpg';
+
+const Disciplines3DStage = lazy(() => import('./components/Disciplines3DStage'));
 import {
   Trophy,
   Users,
@@ -11,7 +14,6 @@ import {
   ArrowRight,
   CheckCircle2,
   MapPin,
-  Clock,
   Sparkles,
   Activity,
   Dumbbell,
@@ -26,68 +28,102 @@ import {
 import './App.css';
 
 interface SportCategory {
-  id: string;
+  id: DisciplineId;
   name: string;
   icon: typeof Trophy;
-  facility: string;
-  seasonStatus: string;
-  levels: string;
-  schedule: string;
-  equipment: string;
   tag: string;
-  squadSize: string;
+  levels: string;
+  summary: string;
+  status: string;
 }
+
+interface AchievementItem {
+  year: string;
+  title: string;
+  sport: string;
+  result: string;
+}
+
+// Populated once official club records are confirmed by the President; hidden gracefully while empty.
+const ACHIEVEMENTS_DATA: AchievementItem[] = [];
 
 const SPORTS_DATA: SportCategory[] = [
   {
     id: 'football',
     name: 'FOOTBALL',
     icon: Trophy,
-    facility: 'Main Turf Arena (Pitch 1)',
-    seasonStatus: 'Spring League • Tryouts Open',
+    tag: '11v11 FIELD DIVISION',
     levels: 'Recreational • Competitive • Varsity',
-    schedule: 'Mon, Wed, Fri • 17:00 - 19:30',
-    equipment: 'Full match kits & training bibs provided',
-    tag: '11v11 TURF LEAGUE',
-    squadSize: 'Squad of 22',
+    summary: 'Team tactics, conditioning, and competitive match play.',
+    status: 'ACTIVE',
   },
   {
     id: 'cricket',
     name: 'CRICKET',
     icon: Target,
-    facility: 'East Cricket Ground & Practice Nets',
-    seasonStatus: 'T20 Cup Series • Nets Active',
-    levels: 'Beginner Nets • Club Division • Varsity XI',
-    schedule: 'Tue, Thu, Sat • 16:30 - 19:00',
-    equipment: 'Protective gear & match balls supplied',
-    tag: 'T20 & NETS CHAMPIONSHIP',
-    squadSize: 'Squad of 16',
+    tag: 'CRICKET DIVISION',
+    levels: 'Beginner • Club Division • Varsity XI',
+    summary: 'Batting, bowling, and fielding sessions across formats.',
+    status: 'ACTIVE',
   },
   {
     id: 'basketball',
     name: 'BASKETBALL',
     icon: Users,
-    facility: 'Indoor Sports Complex (Court A)',
-    seasonStatus: 'Inter-Collegiate • Varsity Prep',
-    levels: 'Open Scrimmages • Men & Women Varsity',
-    schedule: 'Mon, Wed, Sat • 18:00 - 20:30',
-    equipment: 'Regulation hardwood courts & game balls',
-    tag: '5v5 HARDWOOD ARENA',
-    squadSize: 'Squad of 12',
+    tag: '5v5 COURT DIVISION',
+    levels: 'Open Scrimmages • Varsity',
+    summary: 'Fast-paced full-court offense, defense, and team play.',
+    status: 'ACTIVE',
   },
   {
     id: 'badminton',
     name: 'BADMINTON',
     icon: Calendar,
-    facility: 'Racquet Sports Center (Courts 1-6)',
-    seasonStatus: 'Open Singles & Doubles Ladder',
-    levels: 'Social Play • Club Ranked • Varsity Squad',
-    schedule: 'Tue, Thu, Sun • 17:00 - 19:30',
-    equipment: 'Yonex synthetic courts & feather shuttles',
-    tag: 'SINGLES & DOUBLES LADDER',
-    squadSize: 'Open Division',
+    tag: 'SINGLES & DOUBLES',
+    levels: 'Social Play • Club • Varsity',
+    summary: 'Footwork, net play, and singles or doubles competition.',
+    status: 'ACTIVE',
+  },
+  {
+    id: 'volleyball',
+    name: 'VOLLEYBALL',
+    icon: Activity,
+    tag: '6v6 COURT DIVISION',
+    levels: 'Open Play • Club • Varsity',
+    summary: 'Serve-receive systems, net defense, and court rotation.',
+    status: 'ACTIVE',
+  },
+  {
+    id: 'chess',
+    name: 'CHESS',
+    icon: Shield,
+    tag: 'STRATEGY & BOARD',
+    levels: 'Rapid • Blitz • Classical',
+    summary: 'Tactical calculation, endgame study, and tournament play.',
+    status: 'ACTIVE',
+  },
+  {
+    id: 'kabaddi',
+    name: 'KABADDI',
+    icon: Flame,
+    tag: 'CONTACT TEAM DIVISION',
+    levels: 'Open Conditioning • Varsity',
+    summary: 'Agility, raiding footwork, and coordinated defensive holds.',
+    status: 'ACTIVE',
   },
 ];
+
+interface ScheduleItem {
+  id: string;
+  sport: string;
+  days: string;
+  hours: string;
+  location: string;
+  division: string;
+}
+
+// Hidden until official weekly schedule is confirmed by the President.
+const VERIFIED_SCHEDULE: ScheduleItem[] = [];
 
 const EVENTS_DATA = [
   {
@@ -196,11 +232,18 @@ const GALLERY_ITEMS = [
 
 export const App: React.FC = () => {
   const rootRef = useRef<HTMLElement>(null);
+  const disciplinesRef = useRef<HTMLElement>(null);
   const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() => {
     return (
       typeof window !== 'undefined' &&
       (window.location.pathname === '/admin' || window.location.hash === '#/admin')
     );
+  });
+  const [activeSport, setActiveSport] = useState<DisciplineId>('football');
+  const [stageVisible, setStageVisible] = useState(false);
+  const [isNarrowMobile, setIsNarrowMobile] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.matchMedia('(max-width: 639px)').matches;
   });
   const [formSubmitted, setFormSubmitted] = useState(false);
   const [formData, setFormData] = useState({
@@ -210,6 +253,33 @@ export const App: React.FC = () => {
     sport: 'football',
     level: 'competitive',
   });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const mq = window.matchMedia('(max-width: 639px)');
+    const handler = (e: MediaQueryListEvent) => setIsNarrowMobile(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
+
+  useEffect(() => {
+    const el = disciplinesRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setStageVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setStageVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '320px 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -222,36 +292,53 @@ export const App: React.FC = () => {
       gsap.utils.toArray<HTMLElement>('.section-header').forEach((header) => {
         gsap.from(header, {
           opacity: 0,
-          y: 22,
-          duration: 0.55,
+          y: 20,
+          duration: 0.5,
           ease: 'power3.out',
           clearProps: 'transform,opacity',
           scrollTrigger: { trigger: header, start: 'top 86%', once: true },
         });
       });
 
-      const cardGroups = [
-        { container: '.disciplines-static-grid', item: '.discipline-showcase-card' },
-        { container: '.facilities-grid', item: '.facility-card' },
-        { container: '.events-grid', item: '.event-card' },
-        { container: '.community-grid', item: '.community-card' },
-        { container: '.org-hierarchy', item: '.leader-card' },
-        { container: '.gallery-grid', item: '.gallery-card' },
+      const batchSelectors = [
+        '.facility-card',
+        '.event-ledger-row',
+        '.community-card',
+        '.org-hierarchy .leader-card',
+        '.gallery-card',
       ];
 
-      cardGroups.forEach(({ container, item }) => {
-        const items = gsap.utils.toArray<HTMLElement>(`${container} ${item}`);
-        if (!items.length) return;
-        gsap.from(items, {
-          opacity: 0,
-          y: 24,
-          duration: 0.55,
-          stagger: 0.08,
-          ease: 'power3.out',
-          clearProps: 'transform,opacity',
-          scrollTrigger: { trigger: container, start: 'top 86%', once: true },
+      batchSelectors.forEach((selector) => {
+        const targets = gsap.utils.toArray<HTMLElement>(selector, rootRef.current);
+        if (!targets.length) return;
+        gsap.set(targets, { opacity: 0, y: 22 });
+        ScrollTrigger.batch(targets, {
+          start: 'top 88%',
+          once: true,
+          onEnter: (batch) => {
+            gsap.to(batch, {
+              opacity: 1,
+              y: 0,
+              duration: 0.5,
+              stagger: 0.08,
+              ease: 'power3.out',
+              clearProps: 'transform,opacity',
+            });
+          },
         });
       });
+
+      const stageWrap = rootRef.current?.querySelector('.disciplines-split-stage');
+      if (stageWrap) {
+        gsap.from(stageWrap, {
+          opacity: 0,
+          y: 22,
+          duration: 0.55,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: stageWrap, start: 'top 86%', once: true },
+        });
+      }
 
       const scheduleWrap = rootRef.current?.querySelector('.schedule-table-wrap');
       if (scheduleWrap) {
@@ -304,69 +391,140 @@ export const App: React.FC = () => {
     );
   }
 
+  const selectedSportObj =
+    SPORTS_DATA.find((sport) => sport.id === activeSport) ?? SPORTS_DATA[0];
+
+  const handleTabKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
+    let nextIndex: number | null = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+      nextIndex = (index + 1) % SPORTS_DATA.length;
+    } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+      nextIndex = (index - 1 + SPORTS_DATA.length) % SPORTS_DATA.length;
+    } else if (e.key === 'Home') {
+      nextIndex = 0;
+    } else if (e.key === 'End') {
+      nextIndex = SPORTS_DATA.length - 1;
+    }
+    if (nextIndex !== null) {
+      e.preventDefault();
+      const nextSport = SPORTS_DATA[nextIndex];
+      setActiveSport(nextSport.id);
+      document.getElementById(`tab-${nextSport.id}`)?.focus();
+    }
+  };
+
   return (
     <main ref={rootRef} className="sports-app-root single-page-experience">
       {/* 01 — CINEMATIC HERO & 02 — ABOUT IGNITE */}
       <CinematicLanding />
 
-      {/* 03 — SPORTS DISCIPLINES */}
-      <section id="disciplines" className="arena-disciplines-section">
+      {/* 03 — SPORTS DISCIPLINES (INTERACTIVE 3D STAGE + 2D SHOWCASE) */}
+      <section id="disciplines" ref={disciplinesRef} className="arena-disciplines-section">
         <div className="section-header" data-reveal="up">
           <span className="section-kicker">03 — SPORTS DISCIPLINES</span>
-          <h2 className="section-title">FOUR PILLARS OF IGNITE</h2>
+          <h2 className="section-title">SEVEN PILLARS OF IGNITE</h2>
           <p className="section-subtitle">
-            Football, Cricket, Basketball, and Badminton — each backed by dedicated venues, structured coaching, and varsity squads.
+            Football, Cricket, Basketball, Badminton, Volleyball, Chess, and Kabaddi — select a discipline to inspect its showcase.
           </p>
         </div>
 
-        <div className="disciplines-banner-grid disciplines-static-grid">
-          {SPORTS_DATA.map((sport, index) => {
-            const IconComponent = sport.icon;
-            return (
-              <article
-                key={sport.id}
-                className="discipline-item discipline-showcase-card"
-                data-reveal="up"
-                data-delay={String(index * 90)}
+        <div className="disciplines-split-stage">
+          <div
+            id="disciplines-stage-panel"
+            role="tabpanel"
+            aria-labelledby={`tab-${activeSport}`}
+            className="disciplines-stage-panel"
+          >
+            {stageVisible && !isNarrowMobile ? (
+              <Suspense
+                fallback={
+                  <div className="discipline-stage-fallback">
+                    <span className="stage-fallback-kicker">{selectedSportObj.tag}</span>
+                    <strong className="stage-fallback-title">{selectedSportObj.name}</strong>
+                    <span className="stage-fallback-sub">INITIALIZING ARENA SHOWCASE...</span>
+                  </div>
+                }
               >
-                <div className="disc-header-row">
-                  <div className="disc-icon-badge">
-                    <IconComponent size={22} className="disc-icon" />
-                  </div>
-                  <span className="disc-status-tag">
-                    <span className="tag-pulsar" />
-                    {sport.seasonStatus.split('•')[1]?.trim() || 'ACTIVE'}
-                  </span>
-                </div>
+                <Disciplines3DStage
+                  activeSport={activeSport}
+                  sportLabel={selectedSportObj.name}
+                  sportTag={selectedSportObj.tag}
+                />
+              </Suspense>
+            ) : (
+              <div
+                className="discipline-stage-fallback"
+                role="img"
+                aria-label={`${selectedSportObj.name} — ${selectedSportObj.tag} showcase`}
+              >
+                <div className="stage-fallback-ring" aria-hidden="true" />
+                <span className="stage-fallback-kicker">{selectedSportObj.tag}</span>
+                <strong className="stage-fallback-title">{selectedSportObj.name}</strong>
+                <span className="stage-fallback-sub">IGNITE OFFICIAL DISCIPLINE</span>
+              </div>
+            )}
+          </div>
 
-                <div className="disc-info">
-                  <strong className="disc-name">{sport.name}</strong>
-                  <span className="disc-category-tag">{sport.tag}</span>
-                  <span className="disc-venue">{sport.facility}</span>
-                </div>
+          <div className="disciplines-selector-rail" role="tablist" aria-label="Sports Disciplines">
+            {SPORTS_DATA.map((sport, index) => {
+              const IconComponent = sport.icon;
+              const isSelected = sport.id === activeSport;
+              const has3D =
+                sport.id === 'football' ||
+                sport.id === 'cricket' ||
+                sport.id === 'basketball' ||
+                sport.id === 'badminton';
+              return (
+                <button
+                  key={sport.id}
+                  id={`tab-${sport.id}`}
+                  type="button"
+                  role="tab"
+                  aria-selected={isSelected}
+                  aria-controls="disciplines-stage-panel"
+                  tabIndex={isSelected ? 0 : -1}
+                  onClick={() => setActiveSport(sport.id)}
+                  onKeyDown={(e) => handleTabKeyDown(e, index)}
+                  className={`discipline-item discipline-selector-card ${isSelected ? 'is-selected' : ''}`}
+                >
+                  <div className="disc-header-row">
+                    <div className="disc-icon-badge">
+                      <IconComponent size={20} className="disc-icon" />
+                    </div>
+                    <span className="disc-status-tag">
+                      <span className="tag-pulsar" />
+                      {sport.status}
+                    </span>
+                  </div>
 
-                <div className="disc-specs-list">
-                  <div className="disc-spec-row">
-                    <Clock size={14} />
-                    <span>{sport.schedule}</span>
+                  <div className="disc-info">
+                    <strong className="disc-name">{sport.name}</strong>
+                    <span className="disc-category-tag">{sport.tag}</span>
+                    <span className="disc-venue">{sport.summary}</span>
                   </div>
-                  <div className="disc-spec-row">
-                    <Users size={14} />
-                    <span>{sport.levels}</span>
-                  </div>
-                  <div className="disc-spec-row">
-                    <Sparkles size={14} />
-                    <span>{sport.equipment}</span>
-                  </div>
-                </div>
 
-                <div className="disc-card-footer">
-                  <div className="disc-levels-pill">{sport.squadSize}</div>
-                  <span className="disc-select-prompt">{sport.seasonStatus.split('•')[0].trim()}</span>
-                </div>
-              </article>
-            );
-          })}
+                  <div className="disc-specs-list">
+                    <div className="disc-spec-row">
+                      <Users size={14} />
+                      <span>{sport.levels}</span>
+                    </div>
+                  </div>
+
+                  <div className="disc-card-footer">
+                    <span className="disc-select-prompt">
+                      {isSelected
+                        ? has3D && !isNarrowMobile
+                          ? 'ACTIVE IN 3D'
+                          : 'ACTIVE SHOWCASE'
+                        : has3D && !isNarrowMobile
+                        ? 'INSPECT 3D'
+                        : 'VIEW DISCIPLINE'}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
@@ -429,22 +587,19 @@ export const App: React.FC = () => {
           </p>
         </div>
 
-        <div className="events-grid">
-          {EVENTS_DATA.map((evt, index) => (
-            <article
-              key={evt.code}
-              className="event-card"
-              data-reveal="up"
-              data-delay={String(index * 90)}
-            >
-              <div className="event-top-row">
+        <div className="events-ledger">
+          {EVENTS_DATA.map((evt) => (
+            <article key={evt.code} className="event-ledger-row">
+              <div className="event-ledger-meta">
                 <span className="event-code">{evt.code}</span>
                 <span className="event-date">{evt.date}</span>
               </div>
-              <h3 className="event-title">{evt.title}</h3>
-              <p className="event-sport">{evt.sport}</p>
-              <p className="event-desc">{evt.description}</p>
-              <div className="event-venue-row">
+              <div className="event-ledger-main">
+                <h3 className="event-title">{evt.title}</h3>
+                <p className="event-sport">{evt.sport}</p>
+                <p className="event-desc">{evt.description}</p>
+              </div>
+              <div className="event-venue-row event-ledger-venue">
                 <MapPin size={15} />
                 <span>{evt.venue}</span>
               </div>
@@ -452,6 +607,26 @@ export const App: React.FC = () => {
           ))}
         </div>
       </section>
+
+      {/* ACHIEVEMENTS — Hidden gracefully until official honors are supplied by the President */}
+      {ACHIEVEMENTS_DATA.length > 0 && (
+        <section id="achievements" className="arena-achievements-section">
+          <div className="section-header" data-reveal="up">
+            <span className="section-kicker">HONORS &amp; RECORDS</span>
+            <h2 className="section-title">CLUB ACHIEVEMENTS</h2>
+          </div>
+          <div className="achievements-ledger">
+            {ACHIEVEMENTS_DATA.map((item) => (
+              <div key={`${item.year}-${item.title}`} className="achievement-row">
+                <span className="achievement-year">{item.year}</span>
+                <strong className="achievement-title">{item.title}</strong>
+                <span className="achievement-sport">{item.sport}</span>
+                <span className="achievement-result">{item.result}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* 06 — COMMUNITY */}
       <section id="community" className="arena-community-section">
@@ -595,43 +770,45 @@ export const App: React.FC = () => {
         </div>
       </section>
 
-      {/* 09 — WEEKLY SCHEDULE */}
-      <section id="schedule" className="arena-schedule-section">
-        <div className="section-header" data-reveal="up">
-          <span className="section-kicker">09 — WEEKLY SCHEDULE</span>
-          <h2 className="section-title">TRAINING TIMETABLE</h2>
-          <p className="section-subtitle">
-            Regular weekly practice windows across all four club disciplines.
-          </p>
-        </div>
+      {/* 09 — WEEKLY SCHEDULE (Hidden gracefully until verified schedule data is available) */}
+      {VERIFIED_SCHEDULE.length > 0 && (
+        <section id="schedule" className="arena-schedule-section">
+          <div className="section-header" data-reveal="up">
+            <span className="section-kicker">09 — WEEKLY SCHEDULE</span>
+            <h2 className="section-title">TRAINING TIMETABLE</h2>
+            <p className="section-subtitle">
+              Regular weekly practice windows across club disciplines.
+            </p>
+          </div>
 
-        <div className="schedule-table-wrap" data-reveal="up" data-delay="100">
-          <table className="schedule-table">
-            <thead>
-              <tr>
-                <th>SPORT</th>
-                <th>DAYS</th>
-                <th>HOURS</th>
-                <th>LOCATION</th>
-                <th>DIVISION</th>
-              </tr>
-            </thead>
-            <tbody>
-              {SPORTS_DATA.map((sport) => (
-                <tr key={sport.id}>
-                  <td className="sport-col">
-                    <strong>{sport.name}</strong>
-                  </td>
-                  <td>{sport.schedule.split('•')[0]}</td>
-                  <td>{sport.schedule.split('•')[1] || '17:00 - 19:30'}</td>
-                  <td>{sport.facility.split('(')[0]}</td>
-                  <td>{sport.squadSize}</td>
+          <div className="schedule-table-wrap" data-reveal="up" data-delay="100">
+            <table className="schedule-table">
+              <thead>
+                <tr>
+                  <th>SPORT</th>
+                  <th>DAYS</th>
+                  <th>HOURS</th>
+                  <th>LOCATION</th>
+                  <th>DIVISION</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+              </thead>
+              <tbody>
+                {VERIFIED_SCHEDULE.map((row) => (
+                  <tr key={row.id}>
+                    <td className="sport-col">
+                      <strong>{row.sport}</strong>
+                    </td>
+                    <td>{row.days}</td>
+                    <td>{row.hours}</td>
+                    <td>{row.location}</td>
+                    <td>{row.division}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {/* 10 — JOIN IGNITE (INLINE) */}
       <section id="join" className="arena-join-section">
@@ -696,6 +873,9 @@ export const App: React.FC = () => {
                     <option value="cricket">Cricket</option>
                     <option value="basketball">Basketball</option>
                     <option value="badminton">Badminton</option>
+                    <option value="volleyball">Volleyball</option>
+                    <option value="chess">Chess</option>
+                    <option value="kabaddi">Kabaddi</option>
                   </select>
                 </div>
 

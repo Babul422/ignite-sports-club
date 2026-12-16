@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { useFrame } from '@react-three/fiber';
 import { createBasketballTexture } from '../../utils/proceduralTextures';
@@ -19,12 +19,19 @@ export const BasketballModel: React.FC<BasketballProps> = ({
   const meshRef = useRef<THREE.Mesh>(null);
   const texture = useMemo(() => createBasketballTexture(), []);
 
+  useEffect(() => {
+    return () => {
+      texture.dispose();
+    };
+  }, [texture]);
+
   useFrame((_, delta) => {
     if (meshRef.current) {
+      const dt = Math.min(delta, 0.1);
       // Classic backspin and rotational arc
-      meshRef.current.rotation.x += delta * 2.6;
-      meshRef.current.rotation.y += delta * 2.9;
-      meshRef.current.rotation.z += delta * 0.8;
+      meshRef.current.rotation.x += dt * 2.6;
+      meshRef.current.rotation.y += dt * 2.9;
+      meshRef.current.rotation.z += dt * 0.8;
     }
   });
 
@@ -38,7 +45,7 @@ export const BasketballModel: React.FC<BasketballProps> = ({
           metalness={0.06}
           clearcoat={0.2}
           clearcoatRoughness={0.25}
-          emissive={new THREE.Color('#ff4500')}
+          emissive="#ff4500"
           emissiveIntensity={0.08 * glowIntensity}
         />
       </mesh>
