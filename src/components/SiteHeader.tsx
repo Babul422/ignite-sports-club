@@ -69,6 +69,10 @@ export const SiteHeader: React.FC = () => {
         </nav>
 
         <div className="forge-header-actions">
+          <a href="#/login" className="forge-nav-link forge-login-link">
+            Member Login
+          </a>
+
           <a
             href="#join"
             className="sports-cut-button primary forge-header-cta"
@@ -107,6 +111,13 @@ export const SiteHeader: React.FC = () => {
               {link.label}
             </a>
           ))}
+          <a
+            href="#/login"
+            className="forge-mobile-link"
+            onClick={() => setMenuOpen(false)}
+          >
+            Member Login
+          </a>
           <a
             href="#join"
             className="sports-cut-button primary forge-mobile-cta"

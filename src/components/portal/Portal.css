@@ -1,0 +1,309 @@
+.portal-shell {
+  min-height: 100vh;
+  width: 100%;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(197, 121, 75, 0.14) 0%, transparent 60%),
+    var(--deep);
+  color: var(--light);
+  padding: clamp(32px, 5vw, 64px) clamp(18px, 4vw, 32px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.portal-shell--top {
+  justify-content: flex-start;
+  padding-top: 36px;
+}
+
+.portal-topbar {
+  width: 100%;
+  max-width: 1200px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-bottom: 20px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(237, 227, 218, 0.12);
+}
+
+.portal-topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--light);
+}
+
+.portal-topbar-brand img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+}
+
+.portal-topbar-brand span {
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.portal-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.portal-card {
+  width: 100%;
+  max-width: 520px;
+  background: var(--bg-card);
+  border: 1px solid rgba(197, 121, 75, 0.32);
+  padding: clamp(24px, 4vw, 38px);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.portal-card--wide {
+  max-width: 1200px;
+}
+
+.portal-kicker {
+  font-family: var(--font-athletic);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--soft);
+  text-transform: uppercase;
+}
+
+.portal-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3vw, 2.2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: var(--light);
+}
+
+.portal-subtitle {
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.portal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.portal-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.portal-field label {
+  font-family: var(--font-athletic);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  color: var(--light);
+  text-transform: uppercase;
+}
+
+.portal-field input,
+.portal-field select,
+.portal-field textarea {
+  width: 100%;
+  min-width: 0;
+  background: rgba(18, 17, 16, 0.92);
+  border: 1px solid rgba(197, 121, 75, 0.28);
+  color: var(--light);
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  padding: 11px 14px;
+  border-radius: 3px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.portal-field input:focus,
+.portal-field select:focus,
+.portal-field textarea:focus {
+  border-color: var(--soft);
+  box-shadow: 0 0 0 2px rgba(197, 121, 75, 0.22);
+}
+
+.portal-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.portal-alert {
+  padding: 12px 14px;
+  border-radius: 3px;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  border: 1px solid rgba(197, 121, 75, 0.45);
+  background: rgba(197, 121, 75, 0.12);
+  color: var(--light);
+}
+
+.portal-alert--error {
+  border-color: rgba(239, 68, 68, 0.55);
+  background: rgba(239, 68, 68, 0.12);
+  color: #fecaca;
+}
+
+.portal-links-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(237, 227, 218, 0.1);
+  font-size: 0.86rem;
+}
+
+.portal-link {
+  color: var(--soft);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.portal-link:hover {
+  color: var(--light);
+}
+
+.portal-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  font-family: var(--font-athletic);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  border: 1px solid rgba(197, 121, 75, 0.45);
+  background: rgba(197, 121, 75, 0.14);
+  color: var(--light);
+}
+
+.portal-badge--pending {
+  border-color: rgba(234, 179, 8, 0.45);
+  background: rgba(234, 179, 8, 0.12);
+  color: #fde68a;
+}
+
+.portal-badge--approved {
+  border-color: rgba(34, 197, 94, 0.45);
+  background: rgba(34, 197, 94, 0.12);
+  color: #bbf7d0;
+}
+
+.portal-badge--rejected,
+.portal-badge--suspended {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.12);
+  color: #fecaca;
+}
+
+.portal-dashboard-grid {
+  width: 100%;
+  max-width: 1200px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.portal-panel {
+  background: var(--bg-card);
+  border: 1px solid rgba(237, 227, 218, 0.14);
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.portal-panel--full {
+  grid-column: 1 / -1;
+}
+
+.portal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.portal-list-item {
+  padding: 14px 16px;
+  background: rgba(18, 17, 16, 0.72);
+  border: 1px solid rgba(237, 227, 218, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.portal-list-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.portal-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  border: 1px solid rgba(237, 227, 218, 0.14);
+}
+
+.portal-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  min-width: 720px;
+}
+
+.portal-table th,
+.portal-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid rgba(237, 227, 218, 0.08);
+  font-size: 0.88rem;
+  vertical-align: middle;
+}
+
+.portal-table th {
+  font-family: var(--font-athletic);
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--soft);
+  background: rgba(18, 17, 16, 0.9);
+  text-transform: uppercase;
+}
+
+.portal-inline-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.portal-btn-sm {
+  padding: 7px 12px;
+  min-height: 32px;
+  font-size: 0.72rem;
+}
+
+@media (max-width: 820px) {
+  .portal-grid-2,
+  .portal-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+}

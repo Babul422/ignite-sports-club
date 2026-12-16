@@ -1,9 +1,17 @@
-import React, { Suspense, lazy, useState, useEffect, useRef } from 'react';
+import React, { Suspense, lazy, useCallback, useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CinematicLanding } from './components/intro/CinematicLanding';
-import { AdminPanelPage } from './components/AdminPanelPage';
 import { SiteHeader } from './components/SiteHeader';
+import { AuthProvider } from './context/AuthContext';
+import { PortalGuard } from './components/portal/PortalGuard';
+import { LoginPage } from './components/portal/LoginPage';
+import { MemberRegisterPage } from './components/portal/MemberRegisterPage';
+import { ForgotPasswordPage } from './components/portal/ForgotPasswordPage';
+import { ResetPasswordPage } from './components/portal/ResetPasswordPage';
+import { ApplicationStatusPage } from './components/portal/ApplicationStatusPage';
+import { MemberDashboardPage } from './components/portal/MemberDashboardPage';
+import { AdminMembershipReviewPage } from './components/portal/AdminMembershipReviewPage';
 import type { DisciplineId } from './components/Disciplines3DStage';
 import igniteLogo from './assets/ignite-logo.jpg';
 
@@ -231,15 +239,29 @@ const GALLERY_ITEMS = [
   },
 ];
 
-export const App: React.FC = () => {
+const PORTAL_HASHES = new Set([
+  '#/login',
+  '#/register',
+  '#/forgot-password',
+  '#/reset-password',
+  '#/status',
+  '#/portal',
+  '#/portal/admin',
+]);
+
+function resolvePortalRoute(): string {
+  if (typeof window === 'undefined') return '';
+  if (window.location.pathname === '/admin' || window.location.hash === '#/admin') {
+    window.location.hash = '#/portal/admin';
+    return '#/portal/admin';
+  }
+  const h = window.location.hash.split('?')[0];
+  return PORTAL_HASHES.has(h) ? h : '';
+}
+
+const PublicSite: React.FC = () => {
   const rootRef = useRef<HTMLElement>(null);
   const disciplinesRef = useRef<HTMLElement>(null);
-  const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() => {
-    return (
-      typeof window !== 'undefined' &&
-      (window.location.pathname === '/admin' || window.location.hash === '#/admin')
-    );
-  });
   const [activeSport, setActiveSport] = useState<DisciplineId>('football');
   const [stageVisible, setStageVisible] = useState(false);
   const [isNarrowMobile, setIsNarrowMobile] = useState<boolean>(() => {
@@ -376,21 +398,6 @@ export const App: React.FC = () => {
       setFormSubmitted(true);
     }
   };
-
-  if (isAdminRoute) {
-    return (
-      <div className="ig-app">
-        <AdminPanelPage
-          onBackHome={() => {
-            if (typeof window !== 'undefined' && window.location.hash === '#/admin') {
-              window.location.hash = '';
-            }
-            setIsAdminRoute(false);
-          }}
-        />
-      </div>
-    );
-  }
 
   const selectedSportObj =
     SPORTS_DATA.find((sport) => sport.id === activeSport) ?? SPORTS_DATA[0];
@@ -952,6 +959,51 @@ export const App: React.FC = () => {
         </div>
       </footer>
     </main>
+  );
+};
+
+export const App: React.FC = () => {
+  const [portalRoute, setPortalRoute] = useState<string>(resolvePortalRoute);
+
+  useEffect(() => {
+    const onHashChange = () => {
+      setPortalRoute(resolvePortalRoute());
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const navigate = useCallback((hash: string) => {
+    if (typeof window !== 'undefined') {
+      window.location.hash = hash;
+      setPortalRoute(resolvePortalRoute());
+    }
+  }, []);
+
+  return (
+    <AuthProvider>
+      {portalRoute === '#/login' ? (
+        <LoginPage onNavigate={navigate} />
+      ) : portalRoute === '#/register' ? (
+        <MemberRegisterPage onNavigate={navigate} />
+      ) : portalRoute === '#/forgot-password' ? (
+        <ForgotPasswordPage />
+      ) : portalRoute === '#/reset-password' ? (
+        <ResetPasswordPage onNavigate={navigate} />
+      ) : portalRoute === '#/status' ? (
+        <ApplicationStatusPage onNavigate={navigate} />
+      ) : portalRoute === '#/portal' ? (
+        <PortalGuard onNavigate={navigate}>
+          <MemberDashboardPage onNavigate={navigate} />
+        </PortalGuard>
+      ) : portalRoute === '#/portal/admin' ? (
+        <PortalGuard requireAdminViewer onNavigate={navigate}>
+          <AdminMembershipReviewPage onNavigate={navigate} />
+        </PortalGuard>
+      ) : (
+        <PublicSite />
+      )}
+    </AuthProvider>
   );
 };
 
