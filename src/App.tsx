@@ -3,6 +3,7 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { CinematicLanding } from './components/intro/CinematicLanding';
 import { AdminPanelPage } from './components/AdminPanelPage';
+import { SiteHeader } from './components/SiteHeader';
 import type { DisciplineId } from './components/Disciplines3DStage';
 import igniteLogo from './assets/ignite-logo.jpg';
 
@@ -415,6 +416,7 @@ export const App: React.FC = () => {
 
   return (
     <main ref={rootRef} className="sports-app-root single-page-experience">
+      <SiteHeader />
       {/* 01 — CINEMATIC HERO & 02 — ABOUT IGNITE */}
       <CinematicLanding />
 
